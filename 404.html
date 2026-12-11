@@ -2,10 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>/* v132 · altura de pantalla fija en celular: las barras del navegador ya no cambian tamaños */
-(()=>{try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;const D=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');if(!D||!D.get)return;const real=()=>D.get.call(window),R=document.documentElement;let W=innerWidth,H=real();const set=()=>R.style.setProperty('--sv',H/100+'px');set();
+<script>/* v135 · altura de pantalla fija en celular: las barras del navegador no cambian tamaños.
+   Si la página se abrió con otra altura (al escribir la dirección el teclado seguía abierto, o Chrome la precargó en segundo plano), se corrige sola en cuanto la pantalla toma su tamaño real. Con el teclado abierto no se toca nada */
+(()=>{try{const R=document.documentElement;if(/Android/i.test(navigator.userAgent))R.classList.add('and');if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;const D=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');if(!D||!D.get)return;
+const real=()=>D.get.call(window),typing=()=>{const a=document.activeElement;return!!a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
+let W=innerWidth,H=real(),pass=false,ok=false;const set=()=>R.style.setProperty('--sv',H/100+'px');set();
 Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H});
-addEventListener('resize',e=>{const w=innerWidth;if(Math.abs(w-W)<2){e.stopImmediatePropagation();return}W=w;H=real();set()},true)}catch(e){}})();
+const sync=()=>{const h=real();if(document.hidden||typing()||Math.abs(h-H)<2)return;H=h;set();pass=true;try{dispatchEvent(new Event('resize'))}finally{pass=false}if(window.ScrollTrigger)ScrollTrigger.refresh()};
+addEventListener('resize',e=>{if(pass)return;const w=innerWidth,h=real();if(Math.abs(w-W)>=2){W=w;H=h;set();return}
+  if(!typing()&&!document.hidden&&(!ok||Math.abs(h-H)>150)){H=h;set();setTimeout(()=>{if(window.ScrollTrigger)ScrollTrigger.refresh()},0);return}
+  e.stopImmediatePropagation()},true);
+['pageshow','load'].forEach(t=>addEventListener(t,()=>setTimeout(sync,60)));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(sync,60)});
+addEventListener('touchstart',()=>{if(!ok){sync();ok=true}},{capture:true,passive:true})}catch(e){}})();
 </script>
 <style>:root{--sv:1vh}@supports (height:1svh){:root{--sv:1svh}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
