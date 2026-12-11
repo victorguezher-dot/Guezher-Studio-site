@@ -128,7 +128,7 @@ a{color:inherit;text-decoration:none}
 .phs .phn.ro .vp img{height:auto;bottom:auto;animation:ro 26s linear infinite alternate}
 @keyframes ro{from{transform:translateY(0)}to{transform:translateY(-85.3%)}}
 .phs figcaption{margin-top:16px;text-align:center;font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,232,.6)}
-@media (max-width:640px){.phs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:50px var(--pad) 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.phs::-webkit-scrollbar{display:none}.phs figure{scroll-snap-align:center}.phs .phn{width:62vw}.phs .phn:nth-child(2){transform:none}}
+@media (max-width:640px){.phs{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:50px var(--pad) 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;touch-action:pan-x pinch-zoom}.phs::-webkit-scrollbar{display:none}.phs figure{scroll-snap-align:center}.phs .phn{width:62vw}.phs .phn:nth-child(2){transform:none}}
 .phs figure{margin:0}
 /* cita y datos */
 .q{background:var(--hueso)}
@@ -232,7 +232,7 @@ a{color:inherit;text-decoration:none}
 .c-info strong{display:block;font:600 23px/1 var(--sf);font-variant:small-caps;letter-spacing:.02em}
 .c-info small{display:block;margin-top:5px;font:500 12.5px/1.35 var(--ui);color:rgba(243,239,232,.72)}
 @media (min-width:900px){.cow .c-info{position:absolute;left:4%;top:24%;width:31%;margin:0;padding:12px 14px}.cow .c-info small{font-size:12px}}
-@media (max-width:899px){.c-hits{display:none}.cuts{flex-wrap:nowrap;overflow-x:auto;max-width:none;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cuts::-webkit-scrollbar{display:none}}
+@media (max-width:899px){.c-hits{display:none}.cuts{flex-wrap:nowrap;overflow-x:auto;max-width:none;margin:0 calc(-1*var(--pad));padding:2px var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;touch-action:pan-x pinch-zoom}.cuts::-webkit-scrollbar{display:none}}
 /* v116 · lo demás, en lista */
 .more{margin-top:clamp(80px,10vw,140px)}
 .ls{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -252,6 +252,14 @@ a{color:inherit;text-decoration:none}
 .rv-in{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
 .rv-in.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-in{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* v134 · celular angosto: la barra de arriba cabe en una línea y el reloj con su switch no se sale de la pantalla (antes la página quedaba más ancha que el celular) */
+@media (max-width:429px){
+ .day-c{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+ .day-k{font-size:clamp(34px,11vw,48px)}
+ .day-c .sw button{padding:9px clamp(8px,2.6vw,13px);font-size:clamp(11.5px,3.2vw,13px)}
+ .nav{gap:10px}.nav .lg{gap:7px;font-size:16px}.nav .lg svg{width:22px;height:22px}.nav .lang{padding:9px 8px}.nav .pill{white-space:nowrap;padding:10px 13px;font-size:13px}}
+@media (max-width:374px){.nav{gap:8px;padding-left:16px;padding-right:16px}.nav .lg{font-size:15px;gap:6px}.nav .pill{padding:10px 11px;font-size:12.5px}}
+@media (max-width:340px){.nav .lg span{display:none}}
 </style>
 <noscript><style>.rv-in{opacity:1!important;transform:none!important}.day-s .vp img.b{opacity:0}</style></noscript>
 </head>
@@ -378,8 +386,17 @@ a{color:inherit;text-decoration:none}
 </main>
 <footer class="ft"><span>© 2026 Guezher Studio. Hecho en México.</span><span class="fl"><a href="privacidad.html">Aviso de privacidad</a><a href="index.html">Volver al inicio</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-<script>/* v133 · scroll con Lenis; en celular las barras del navegador se quedan quietas */
-(()=>{if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const F=matchMedia('(hover:hover) and (pointer:fine)').matches;window.lenis=new Lenis(Object.assign({lerp:.1,anchors:true,autoRaf:true},F?{}:{syncTouch:true,syncTouchLerp:.075,touchInertiaMultiplier:35,touchMultiplier:1.25,prevent:n=>!!(n&&n.closest&&n.closest('.cuts,.phs,[data-lenis-prevent]'))}))})();
+<script>/* v134 · scroll con Lenis; en celular la página solo la mueve Lenis y el navegador nunca esconde sus barras.
+   Cada gesto decide su eje al primer movimiento: de lado sobre una tira (cortes, teléfonos) la desliza el navegador; vertical, Lenis; con dos dedos o con zoom, el navegador */
+(()=>{if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const F=matchMedia('(hover:hover) and (pointer:fine)').matches,vv=window.visualViewport;let ax=0,nat=null;
+const touch=d=>{const e=d.event;if(!e.type.startsWith('touch'))return true;
+  if(e.touches.length>1||vv&&vv.scale>1.01)return false;
+  if(e.type==='touchstart'){ax=0;nat=null;return true}
+  if(!ax&&(d.deltaX||d.deltaY)){ax=Math.abs(d.deltaX)>Math.abs(d.deltaY)?1:2;const t=e.target.closest?e.target:e.target.parentElement;nat=ax===1&&t?t.closest('.cuts,.phs,[data-lenis-prevent]'):null;if(nat&&nat.scrollWidth<=nat.clientWidth+1)nat=null}
+  if(nat)return false;
+  if(e.type==='touchmove'&&e.cancelable){const s=getSelection();if(!s||s.isCollapsed)e.preventDefault()}
+  return ax!==1};
+window.lenis=new Lenis(Object.assign({lerp:.1,anchors:true,autoRaf:true},F?{}:{syncTouch:true,syncTouchLerp:.075,touchMultiplier:1.25,virtualScroll:touch}))})();
 </script>
 
 <script>
@@ -419,6 +436,8 @@ a{color:inherit;text-decoration:none}
     const tap=i=>()=>{man=true;pick(i,true)};
     cb.forEach((b,i)=>{b.addEventListener('click',tap(i));const h=document.createElement('button');h.type='button';h.tabIndex=-1;h.style.left=b.dataset.x+'%';h.style.top=b.dataset.y+'%';h.addEventListener('click',tap(i));const r=document.createElement('button');r.type='button';r.tabIndex=-1;r.className='rw';r.style.top=RY[i]+'%';r.addEventListener('click',tap(i));hits.append(h,r)});
     new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.4}).observe(cow);
+    /* v134 · si deslizas la tira de cortes, deja de cambiar sola (antes te la regresaba a medio deslizamiento) */
+    ['touchstart','pointerdown','wheel'].forEach(ev=>cw.addEventListener(ev,()=>{man=true},{passive:true}));
     pick(0,true);if(!RM)setInterval(()=>{if(man||!vis||document.hidden)return;pick((k+1)%cb.length)},2600)}
   /* los tres teléfonos en celular: puntos que siguen el deslizamiento */
   const phs=document.querySelector('.phs'),phd=[...document.querySelectorAll('#phd i')];
