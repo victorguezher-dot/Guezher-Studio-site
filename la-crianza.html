@@ -2,6 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* v132 · altura de pantalla fija en celular: las barras del navegador ya no cambian tamaños */
+(()=>{try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;const D=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');if(!D||!D.get)return;const real=()=>D.get.call(window),R=document.documentElement;let W=innerWidth,H=real();const set=()=>R.style.setProperty('--sv',H/100+'px');set();
+Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H});
+addEventListener('resize',e=>{const w=innerWidth;if(Math.abs(w-W)<2){e.stopImmediatePropagation();return}W=w;H=real();set()},true)}catch(e){}})();
+</script>
+<style>:root{--sv:1vh}@supports (height:1svh){:root{--sv:1svh}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Crianza 1939 · Caso · Guezher Studio</title>
 <meta name="claude:search" content="Caso de estudio del sitio que Guezher Studio hizo para La Crianza 1939: dos marcas en un solo lugar, una página que cambia según la hora, un menú que editan desde el celular y su carnicería interactiva. Página oscura con detalles en latón, capturas en computadora y celular. Es una página de portafolio o caso de éxito.">
@@ -45,16 +51,16 @@ a{color:inherit;text-decoration:none}
 .nav .lang{font:700 12px var(--ui);letter-spacing:.1em;padding:9px 10px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
 @media (max-width:560px){.nav .bk{display:none}}
 /* portada */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--hueso);background:#0b0908;overflow:hidden}
+.hero{position:relative;min-height:calc(var(--sv)*100);display:flex;flex-direction:column;justify-content:flex-end;color:var(--hueso);background:#0b0908;overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.9;animation:hz 22s var(--ease) both}
 @keyframes hz{from{transform:scale(1.14)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,9,8,.94) 8%,rgba(11,9,8,.35) 55%,rgba(11,9,8,.55))}
-.hero .in{position:relative;z-index:1;padding:120px var(--pad) clamp(28px,5vh,56px)}
+.hero .in{position:relative;z-index:1;padding:120px var(--pad) clamp(28px,calc(var(--sv)*5),56px)}
 .hero .lbl{color:rgba(243,239,232,.8)}.hero .lbl i{color:var(--laton2)}
 .hero h1{font-size:clamp(56px,11.5vw,190px);margin:18px 0 20px}
 .hero h1 em{color:var(--laton2)}
 .hero .ld{max-width:44ch;margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:rgba(243,239,232,.82)}
-.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid rgba(243,239,232,.18)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(36px,calc(var(--sv)*6),64px);padding-top:22px;border-top:1px solid rgba(243,239,232,.18)}
 .meta div{display:grid;gap:6px}
 .meta small{font:700 10.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--laton2)}
 .meta span{font-size:15px;color:rgba(243,239,232,.9)}
@@ -185,13 +191,13 @@ a{color:inherit;text-decoration:none}
 .day-s .lap{position:absolute;left:5%;top:9%;width:80%;box-shadow:0 50px 80px -40px rgba(30,18,8,.7),0 0 0 1px rgba(0,0,0,.35)}
 .day-s .phn{position:absolute;right:5%;bottom:6%;width:23%;box-shadow:0 36px 60px -26px rgba(30,18,8,.8),0 0 0 1px rgba(0,0,0,.4)}
 .day-s .vp img.b{opacity:0}
-.day-sp{flex:none;height:115svh}
+.day-sp{flex:none;height:calc(var(--sv)*115)}
 @media (max-width:899px){.day-s{aspect-ratio:.85}.day-s .lap{left:5%;top:5%;width:90%}.day-s .phn{right:5%;bottom:4%;width:22%}}
 @media (min-width:900px){
 .day{flex-direction:row;flex-wrap:wrap;align-items:flex-start;column-gap:clamp(30px,4.4vw,72px)}
 .day-l{display:block;position:sticky;top:110px;flex:0 0 calc(38% - clamp(30px,4.4vw,72px)/2)}
 .day .tx{margin-bottom:0}
-.day-c{position:static;display:block;margin:clamp(30px,4vh,48px) 0 0;padding:0;background:none}
+.day-c{position:static;display:block;margin:clamp(30px,calc(var(--sv)*4),48px) 0 0;padding:0;background:none}
 .day-k{font-size:clamp(72px,7.6vw,132px)}
 .day-on{margin-top:16px;font-size:12px}
 .day-bar{margin:52px 0 6px}
@@ -199,7 +205,7 @@ a{color:inherit;text-decoration:none}
 .day-s{flex:1 1 0;min-width:0;top:110px;aspect-ratio:1.3}
 .day-s .lap{left:7%;top:11%;width:76%}
 .day-s .phn{right:6%;bottom:6%;width:20%}
-.day-sp{flex:0 0 100%;height:130vh}}
+.day-sp{flex:0 0 100%;height:calc(var(--sv)*130)}}
 /* v116 · C · la res que se toca */
 .tx .cuts-h{margin:26px 0 10px;font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--laton-d)}
 .row>*{min-width:0}
