@@ -2,6 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* v132 · altura de pantalla fija en celular: las barras del navegador ya no cambian tamaños */
+(()=>{try{if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;const D=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');if(!D||!D.get)return;const real=()=>D.get.call(window),R=document.documentElement;let W=innerWidth,H=real();const set=()=>R.style.setProperty('--sv',H/100+'px');set();
+Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H});
+addEventListener('resize',e=>{const w=innerWidth;if(Math.abs(w-W)<2){e.stopImmediatePropagation();return}W=w;H=real();set()},true)}catch(e){}})();
+</script>
+<style>:root{--sv:1vh}@supports (height:1svh){:root{--sv:1svh}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vende con Guezher Studio · Comisión por cada página</title>
 <meta name="claude:search" content="Página para reclutar vendedores de Guezher Studio: qué venden (páginas web a $6,300), cómo funciona, qué ganan (comisión por cada venta), qué buscamos, preguntas y botón a WhatsApp. Página oscura y clara con detalles en latón.">
@@ -44,19 +50,19 @@ a{color:inherit;text-decoration:none}
 .nav .pill{min-height:40px;padding:10px 16px;font-size:14px}
 @media (max-width:560px){.nav .bk{display:none}}
 /* portada */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--hueso);background:#0b0908;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:calc(var(--sv)*100);display:flex;flex-direction:column;justify-content:flex-end;color:var(--hueso);background:#0b0908;overflow:hidden;isolation:isolate}
 .hero .glow{position:absolute;z-index:-1;width:min(1100px,140vw);aspect-ratio:1;right:-28%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(224,181,114,.30),rgba(192,138,62,.10) 38%,transparent 66%);animation:gl 9s ease-in-out infinite alternate}
 @keyframes gl{to{transform:translate(-6%,8%) scale(1.06)}}
 .hero .bro{position:absolute;z-index:-1;right:-6%;bottom:-8%;width:min(68vw,760px);color:rgba(243,239,232,.06);animation:br 1.8s .2s var(--ease) both}
 .hero .bro svg{width:100%;height:auto}
 @keyframes br{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
-.hero .in{position:relative;padding:130px var(--pad) clamp(28px,5vh,56px)}
+.hero .in{position:relative;padding:130px var(--pad) clamp(28px,calc(var(--sv)*5),56px)}
 .hero .lbl{color:rgba(243,239,232,.8)}.hero .lbl i{color:var(--laton2)}
 .hero h1{font-size:clamp(54px,10vw,170px);margin:18px 0 22px}
 .hero h1 em{color:var(--laton2)}
 .hero .ld{max-width:40ch;margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:rgba(243,239,232,.84)}
 .hero .bts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.tk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(40px,7vh,72px);padding-top:22px;border-top:1px solid rgba(243,239,232,.18)}
+.tk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(40px,calc(var(--sv)*7),72px);padding-top:22px;border-top:1px solid rgba(243,239,232,.18)}
 .tk div{display:grid;gap:6px}
 .tk small{font:700 10.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--laton2)}
 .tk span{font-size:15px;color:rgba(243,239,232,.9)}
