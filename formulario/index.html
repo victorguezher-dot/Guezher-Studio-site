@@ -71,11 +71,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 <div class="rv"><span class="brand"><svg class="lg" viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span></div>
 <span class="eyebrow rv">Formulario · unos 3 minutos</span>
 <h1 class="rv" style="--i:1">Cuéntanos de <em>tu negocio</em></h1>
-<p class="lead rv" style="--i:2">Con estos datos armamos tu página sin vueltas. Lo que no sepas, déjalo vacío y lo resolvemos juntos. Tus respuestas se guardan solo en este navegador.</p>
+<p class="lead rv" style="--i:2">Con estos datos armamos tu página sin vueltas. Lo que no sepas, déjalo vacío y lo resolvemos juntos. Tus respuestas se guardan solo en este navegador. Consulta nuestro <a href="/privacidad.html">aviso de privacidad</a>.</p>
 <div class="seg rv" id="seg" style="--i:3" role="group" aria-label="Modo"></div>
 <ol class="steps rv" id="steps" style="--i:4"></ol>
 <p class="wa-line rv" style="--i:5">¿Dudas? Escríbenos por WhatsApp: <a href="https://wa.me/528131235526" target="_blank" rel="noopener">+52 81 3123 5526</a></p></aside>
 <section class="bz rv" id="bz" style="--i:2"><div class="core" id="core"></div></section></main>
+<script>(function(){try{var v=new URLSearchParams(location.search).get("v");if(v)localStorage.setItem("gz-v",v.trim().slice(0,12))}catch(e){}})();</script>
 <script>
 function $(s,r){return(r||document).querySelector(s)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -125,7 +126,7 @@ function field(f,n){var fd=el("div","fd");fd.style.setProperty("--i",n);var id="
  var c;if(f[2]==="a"){c=el("textarea")}else if(f[2]==="s"){c=el("select");var o0=el("option",0,"Elegir...");o0.value="";c.appendChild(o0);f[3].forEach(function(o){var op=el("option",0,o);op.value=o;c.appendChild(op)})}else{c=el("input");c.type=f[0]==="CORREO"?"email":(f[0]==="WHATSAPP"||f[0]==="TELEFONO")?"tel":"text";if(f[0]==="WHATSAPP")c.inputMode="numeric"}
  c.id=id;c.value=V[f[0]]||"";c.oninput=c.onchange=function(){V[f[0]]=c.value;sv();drawSteps();if(f[0]==="MENU_FORMA"||f[0]==="DOMINIO_TIENE"||f[0]==="SUCURSALES_CANT")render(0)};fd.appendChild(c);return fd}
 function summary(){var L=["DATOS PARA MI PÁGINA WEB",""],miss=[];S.forEach(function(sec,i){var lines=[];sec[1].forEach(function(f){if(f[6]&&!f[6]())return;var v=V[f[0]];if(f[2]==="c")v=(v||[]).join(", ");v=v?String(v).trim():"";if(v)lines.push(f[1]+": "+v.split("\n").join("\n  "));else if(f[5])miss.push([f[1],i])});if(lines.length){L.push("## "+sec[0]);L=L.concat(lines);L.push("")}});
- var keys=[];S.forEach(function(s){s[1].forEach(function(f){if(f[5]&&(!f[6]||f[6]())&&!filled(f))keys.push(f[1])})});if(keys.length)L.push("FALTAN ESENCIALES: "+keys.join(", "));return{t:L.join("\n").trim(),miss:miss}}
+ var keys=[];S.forEach(function(s){s[1].forEach(function(f){if(f[5]&&(!f[6]||f[6]())&&!filled(f))keys.push(f[1])})});var VC="";try{VC=localStorage.getItem("gz-v")||""}catch(e){}if(VC)L.push("Código de vendedor: "+VC);if(keys.length)L.push("FALTAN ESENCIALES: "+keys.join(", "));return{t:L.join("\n").trim(),miss:miss}}
 function render(sc){var o=order();if(o.indexOf(UI.s)<0){UI.s=o[0];save("intake-ui2",UI)}var pos=o.indexOf(UI.s),core=$("#core");core.textContent="";
  $("#pt").textContent="Paso "+(pos+1)+" de "+o.length;$("#pf").style.setProperty("--p",(pos+1)/o.length);drawSeg();drawSteps();
  var eb=el("span","eyebrow",UI.s===7?"Último paso":"Paso "+(pos+1)),h=el("h2",0,UI.s===7?"Resumen listo":S[UI.s][0].replace(/^\d+\.\s*/,""));core.appendChild(eb);core.appendChild(h);
