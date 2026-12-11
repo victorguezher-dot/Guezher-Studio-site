@@ -205,7 +205,7 @@ body.mopen .menu-b span i:first-child{transform:translateY(3.3px) rotate(45deg)}
 #bg4 .stamp span:nth-child(2n){border-right:0}#bg4 .stamp span:nth-last-child(-n+2){border-bottom:0}
 @media (max-width:699px){#bg4 .stamp{top:74px;font-size:9px}}
 #intro .rows{z-index:1}
-#bw{z-index:2;will-change:transform,opacity;touch-action:pan-y}
+#bw{z-index:2;will-change:transform,opacity;touch-action:pan-y;touch-action:pan-y pinch-zoom}
 #bc{position:relative;display:block;width:100%;height:100%;will-change:transform}
 #bw video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #bsh{position:absolute;inset:0;width:100%;height:100%;filter:blur(16px);opacity:.5;pointer-events:none}
@@ -235,6 +235,12 @@ body.mopen .menu-b span i:first-child{transform:translateY(3.3px) rotate(45deg)}
 #nav.hid{opacity:0;pointer-events:none}#nav{transition:color .4s,opacity .6s,transform .55s var(--ease)}
 #nav.away{transform:translateY(-110%)}body.mopen #nav.away{transform:none}
 body.mopen #nav{background:transparent;backdrop-filter:none}
+/* v134 · celular: cuando la barra regresa al subir, una veladura suave del tono de la sección (crema o tinta) evita que el logo y los botones se encimen con el texto */
+@media (max-width:899px){.nav::before,.nav::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s}
+ .nav::before{background:linear-gradient(rgba(243,239,232,.95),rgba(243,239,232,.9) 64%,rgba(243,239,232,0))}
+ .nav::after{background:linear-gradient(rgba(18,18,18,.92),rgba(18,18,18,.86) 64%,rgba(18,18,18,0))}
+ .nav.scr:not(.inv)::before,.nav.scr.inv::after{opacity:1}
+ .nav.away::before,.nav.away::after,body.mopen .nav::before,body.mopen .nav::after{opacity:0!important;transition-duration:.15s}}
 .sigw{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
 .sigw .lab{position:absolute;top:13%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 10px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hueso);opacity:0}
 .sigw .lab svg{width:26px;height:26px}
@@ -2214,8 +2220,20 @@ function markCurrent(){const ids=['top','strip','precio','como','preguntas'];let
   const pa=document.createElementNS('http://www.w3.org/2000/svg','path');pa.setAttribute('d',d);v.appendChild(pa)})();
 
 /* smooth scroll + anchors */
-/* v133 · en celular, el scroll lo lleva Lenis (como el sitio de Lando Norris): las barras del navegador se quedan quietas y nada cambia de tamaño */
-if(window.Lenis&&!RM){window.lenis=new Lenis(FINE?{lerp:.1}:{lerp:.1,syncTouch:true,syncTouchLerp:.075,touchInertiaMultiplier:35,touchMultiplier:1.25,prevent:n=>!!(n&&n.closest&&n.closest('.hz-stk,.vsw,.hz,.clog,#menu,[data-lenis-prevent]'))});if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+/* v134 · en celular la página solo la mueve Lenis (como el sitio de Lando Norris), también sobre la tira de La Crianza: el navegador nunca hace scroll por su cuenta y sus barras no se esconden.
+   Cada gesto decide su eje al primer movimiento: vertical lo lleva Lenis; de lado sobre la tira la avanza; con dos dedos o con zoom manda el navegador.
+   Solo el chat de preguntas, cuando se llena, usa su propio scroll */
+if(window.Lenis&&!RM){let ax=0,nat=null;const vv=window.visualViewport,
+  own=t=>{for(let n=t;n&&n.nodeType===1&&n!==document.body;n=n.parentElement)if(n.matches('.clog,[data-lenis-prevent]')&&n.scrollHeight>n.clientHeight+1)return n;return null},
+  touch=d=>{const e=d.event;if(!e.type.startsWith('touch'))return true;
+    if(e.touches.length>1||vv&&vv.scale>1.01)return false;
+    if(e.type==='touchstart'){ax=0;nat=null;return true}
+    if(!ax&&(d.deltaX||d.deltaY)){ax=Math.abs(d.deltaX)>Math.abs(d.deltaY)?1:2;nat=ax===2?own(e.target):null}
+    if(nat)return false;
+    if(e.type==='touchmove'&&e.cancelable){const s=getSelection();if(!s||s.isCollapsed)e.preventDefault()}
+    if(ax===1){if(e.target.closest&&e.target.closest('#strip')){d.deltaY=d.deltaX;return true}return false}
+    return true};
+  window.lenis=new Lenis(FINE?{lerp:.1}:{lerp:.1,syncTouch:true,syncTouchLerp:.075,touchMultiplier:1.25,virtualScroll:touch});if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
 /* cambio de sección desde el menú: el telón de latón tapa, saltamos directo (sin recorrer las animaciones) y se abre */
 const pt=document.getElementById('pt'),ptN=document.getElementById('ptN');let ptBusy=false;
 function goSection(hash,name){if(ptBusy)return;const t=hash==='#top'?document.body:document.querySelector(hash==='#precio'&&document.getElementById('precioWrap')?'#precioWrap':hash);if(!t)return;ptBusy=true;ptN.textContent=name;
@@ -2259,11 +2277,11 @@ const cu=document.querySelector('.cur'),cuL=cu.querySelector('.cl');if(FINE){let
       if(!o.g&&!init(o))continue;const M=o.sv.getScreenCTM();if(!M)continue;const pt=new DOMPoint(px,py).matrixTransform(M.inverse());
       o.g.setAttribute('cx',pt.x.toFixed(1));o.g.setAttribute('cy',pt.y.toFixed(1));o.g.setAttribute('r',(260/Math.max(.05,Math.hypot(M.a,M.b))).toFixed(1));o.sv.classList.add('gl')}}
     addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;mark()},{passive:true});addEventListener('scroll',mark,{passive:true});document.addEventListener('pointerleave',()=>{px=py=-1e4;mark()})}
-  /* la tira de sitios también se puede arrastrar */
+  /* la tira de sitios también se puede arrastrar con el mouse (en celular, el deslizamiento de lado lo traduce Lenis) */
   const hzS=document.getElementById('strip'),hzT=document.getElementById('track');if(hzS&&hzT){hzT.querySelectorAll('img').forEach(i=>i.draggable=false);let d0=null,lx=0,lt=0,v=0;
     const rng=()=>{const st=ScrollTrigger.getAll().find(t=>t.animation&&t.animation.targets&&t.animation.targets()[0]===hzT);return st?[st.start,st.end]:[0,1e9]},k=()=>Math.max(innerHeight,hzT.scrollWidth-innerWidth)/Math.max(1,hzT.scrollWidth-innerWidth);
     const go=(y,im)=>{const [a,b]=rng(),yy=Math.max(a,Math.min(b,y));window.lenis?lenis.scrollTo(yy,im?{immediate:true,force:true}:{duration:.9,easing:t=>1-Math.pow(1-t,3),force:true}):scrollTo(0,yy)};
-    hzS.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,button,input,select,textarea,label,summary'))return;d0={x:e.clientX,y:scrollY};lx=e.clientX;lt=performance.now();v=0;hzS.classList.add('drg');hzS.setPointerCapture(e.pointerId);e.preventDefault()});
+    hzS.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button,input,select,textarea,label,summary'))return;d0={x:e.clientX,y:scrollY};lx=e.clientX;lt=performance.now();v=0;hzS.classList.add('drg');hzS.setPointerCapture(e.pointerId);e.preventDefault()});
     hzS.addEventListener('pointermove',e=>{if(!d0)return;const n=performance.now();v=(e.clientX-lx)/Math.max(1,n-lt);lx=e.clientX;lt=n;go(d0.y-(e.clientX-d0.x)*k()*1.15,true)});
     const up=()=>{if(!d0)return;d0=null;hzS.classList.remove('drg');if(Math.abs(v)>.15)go(scrollY-v*k()*380,false)};hzS.addEventListener('pointerup',up);hzS.addEventListener('pointercancel',up)}
 }
@@ -2617,7 +2635,7 @@ document.querySelectorAll('[data-split]').forEach(el=>{gsap.from(el.querySelecto
 let lastY=scrollY,navTk=false;const npr=document.getElementById('npr')||{setAttribute(){}};
 addEventListener('resize',()=>{window.__dH=0});addEventListener('load',()=>{window.__dH=0});if(window.ScrollTrigger)ScrollTrigger.addEventListener('refresh',()=>{window.__dH=0});
 function navTick(){navTk=false;const y=scrollY,d=y-lastY;if(Math.abs(d)>6){if(d>0&&y>innerHeight*.6&&!document.body.classList.contains('mopen'))nav.classList.add('away');else if(d<0)nav.classList.remove('away');lastY=y}
-  if(y<80)nav.classList.remove('away');const p=Math.min(1,Math.max(0,y/((window.__dH||(window.__dH=document.documentElement.scrollHeight))-innerHeight||1)));npr.setAttribute('y',(84-p*62).toFixed(2))}
+  if(y<80)nav.classList.remove('away');nav.classList.toggle('scr',y>innerHeight*.6);const p=Math.min(1,Math.max(0,y/((window.__dH||(window.__dH=document.documentElement.scrollHeight))-innerHeight||1)));npr.setAttribute('y',(84-p*62).toFixed(2))}
 addEventListener('scroll',()=>{if(!navTk){navTk=true;requestAnimationFrame(navTick)}},{passive:true});navTick();
 if(FINE){const cotB=nav.querySelector('.cot');addEventListener('pointermove',e=>{const r=cotB.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);cotB.style.transform=(d<70&&e.clientX<r.right+4)?`translate(${(Math.min(0,dx)*.2+Math.max(0,dx)*.05).toFixed(1)}px,${(dy*.25).toFixed(1)}px)`:''},{passive:true})}
 /* teléfono: la portada y la tira se quedan fijas con position:sticky; el navegador las mueve junto con el scroll, sin el brinco de fijar con JS */
