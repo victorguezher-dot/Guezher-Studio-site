@@ -7,7 +7,8 @@
 Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>H});
 addEventListener('resize',e=>{const w=innerWidth;if(Math.abs(w-W)<2){e.stopImmediatePropagation();return}W=w;H=real();set()},true)}catch(e){}})();
 </script>
-<style>:root{--sv:1vh}@supports (height:1svh){:root{--sv:1svh}}</style>
+<style>:root{--sv:1vh}@supports (height:1svh){:root{--sv:1svh}}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
+</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vende con Guezher Studio · Comisión por cada página</title>
 <meta name="claude:search" content="Página para reclutar vendedores de Guezher Studio: qué venden (páginas web a $6,300), cómo funciona, qué ganan (comisión por cada venta), qué buscamos, preguntas y botón a WhatsApp. Página oscura y clara con detalles en latón.">
@@ -162,6 +163,10 @@ a{color:inherit;text-decoration:none}
 </section>
 </main>
 <footer class="ft"><span>© 2026 Guezher Studio. Hecho en México.</span><nav aria-label="Pie"><a href="index.html">Inicio</a><a href="privacidad.html">Aviso de privacidad</a></nav></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+<script>/* v133 · scroll con Lenis; en celular las barras del navegador se quedan quietas */
+(()=>{if(!window.Lenis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const F=matchMedia('(hover:hover) and (pointer:fine)').matches;window.lenis=new Lenis(Object.assign({lerp:.1,anchors:true,autoRaf:true},F?{}:{syncTouch:true,syncTouchLerp:.075,touchInertiaMultiplier:35,touchMultiplier:1.25,prevent:n=>!!(n&&n.closest&&n.closest('.cuts,.phs,[data-lenis-prevent]'))}))})();
+</script>
 
 <script>
 (()=>{const nav=document.getElementById('nav');

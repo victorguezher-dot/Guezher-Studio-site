@@ -31,6 +31,7 @@ addEventListener('resize',e=>{const w=innerWidth;if(Math.abs(w-W)<2){e.stopImmed
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
 body{margin:0;background:var(--hueso);color:var(--tinta);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -2213,7 +2214,8 @@ function markCurrent(){const ids=['top','strip','precio','como','preguntas'];let
   const pa=document.createElementNS('http://www.w3.org/2000/svg','path');pa.setAttribute('d',d);v.appendChild(pa)})();
 
 /* smooth scroll + anchors */
-if(window.Lenis&&FINE&&!RM){window.lenis=new Lenis({lerp:.1});if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+/* v133 · en celular, el scroll lo lleva Lenis (como el sitio de Lando Norris): las barras del navegador se quedan quietas y nada cambia de tamaño */
+if(window.Lenis&&!RM){window.lenis=new Lenis(FINE?{lerp:.1}:{lerp:.1,syncTouch:true,syncTouchLerp:.075,touchInertiaMultiplier:35,touchMultiplier:1.25,prevent:n=>!!(n&&n.closest&&n.closest('.hz-stk,.vsw,.hz,.clog,#menu,[data-lenis-prevent]'))});if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
 /* cambio de sección desde el menú: el telón de latón tapa, saltamos directo (sin recorrer las animaciones) y se abre */
 const pt=document.getElementById('pt'),ptN=document.getElementById('ptN');let ptBusy=false;
 function goSection(hash,name){if(ptBusy)return;const t=hash==='#top'?document.body:document.querySelector(hash==='#precio'&&document.getElementById('precioWrap')?'#precioWrap':hash);if(!t)return;ptBusy=true;ptN.textContent=name;
