@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* la dirección se ve limpia aunque llegues por un link viejo con index.html (no recarga nada) */try{if(/\/index\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash)}catch(e){}</script>
 <script>/* v135 · altura de pantalla fija en celular: las barras del navegador no cambian tamaños.
    Si la página se abrió con otra altura (al escribir la dirección el teclado seguía abierto, o Chrome la precargó en segundo plano), se corrige sola en cuanto la pantalla toma su tamaño real. Con el teclado abierto no se toca nada */
 (()=>{try{const R=document.documentElement;if(/Android/i.test(navigator.userAgent))R.classList.add('and');if(!matchMedia('(hover:none) and (pointer:coarse)').matches)return;const D=Object.getOwnPropertyDescriptor(window,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');if(!D||!D.get)return;
