@@ -96,7 +96,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
 <header class="hero">
   <div class="top">
     <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-    <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/" aria-current="page">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a><a href="/portal/nichos/">Kits por nicho</a></nav>
+    <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/" aria-current="page">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a></nav>
   </div>
   <h1>Portal del <em>vendedor</em></h1>
   <p class="lead">Empieza aquí. Lo esencial cabe en una pantalla; para todo lo demás, busca tu duda o entra a la herramienta del momento en que vas.</p>
@@ -233,7 +233,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-co
     ter:"/portal/terminos/",
     cap:"/portal/capacitacion/",
     cot:"/portal/cotizador/",
-    nic:"/portal/nichos/",
     caso:"https://www.guezherstudio.com/#strip",
     demo:"https://artesanosdelacarne.com",
     site:"https://www.guezherstudio.com"
@@ -242,7 +241,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-co
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   const MOM=[
-    ["Antes de llamar","Elige bien: negocio independiente, buenas reseñas, sin página o con una vieja, y un teléfono que contesten.",[["Cliente ideal",U.kit+"#cliente"],["Kits por nicho",U.nic]]],
+    ["Antes de llamar","Elige bien: negocio independiente, buenas reseñas, sin página o con una vieja, y un teléfono que contesten.",[["Cliente ideal",U.kit+"#cliente"]]],
     ["Llamada para agendar","Llama al negocio y pide 15 minutos con quien conteste o la persona a cargo. Apóyate en el caso de La Crianza 1939 (más de 24 mil seguidores solo en Facebook y una gran experiencia con nosotros) y deja los detalles para la llamada agendada. Si aceptan, confirma por WhatsApp con capturas de La Crianza y avisa a Victor.",[["Consejos del Kit",U.kit+"#proceso"],["Caso La Crianza",U.caso]]],
     ["La llamada agendada","Pregunta primero y escucha. Pídele que abra guezherstudio.com mientras hablan para ver los ejemplos, empezando por La Crianza, y ofrece solo lo que resuelve lo que te dijo. El sitio es tu apoyo: tú llevas la venta.",[["guezherstudio.com",U.site],["Objeciones",U.kit+"#objeciones"],["Funciones",U.kit+"#funciones"]]],
     ["Cerrar en la llamada","Total exacto por forma de pago, extras y descuento. Cierra antes de colgar.",[["Cotizador",U.cot]]],
@@ -256,7 +255,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-co
     ["Kit de ventas","Proceso completo, funciones, objeciones, precios y reglas.",U.kit,"Tu manual"],
     ["guezherstudio.com","Ejemplos para que el negocio vea mientras hablan.",U.site,"En la llamada"],
     ["Cotizador","Totales por forma de pago, extras y descuento.",U.cot,"Al cerrar"],
-    ["Kits por nicho","Eventos, cafés y cabañas: qué preguntar y qué ofrecer.",U.nic,"Más allá de restaurantes"],
     ["Caso La Crianza 1939","Su sección en guezherstudio.com: el sitio que les hicimos y lo que dicen de nosotros.",U.caso,"Para dar confianza"],
     ["artesanosdelacarne.com","El sitio de La Crianza, publicado. Tu demo por ahora.",U.demo,"Para mostrar"]
   ];
@@ -302,7 +300,7 @@ Sus datos llegan directo a Guezher Studio. Con eso tenemos su página en unos 7 
     ["¿Qué ejemplo le enseño?","La Crianza 1939. Para que te den la llamada, apóyate en su caso: un negocio real, con más de 24 mil seguidores solo en Facebook, que tuvo una gran experiencia con nosotros. Deja los detalles para la llamada agendada y ahí pídele que abra su sección en guezherstudio.com o su sitio, artesanosdelacarne.com.",["Caso La Crianza",U.caso],"demo ejemplo muestra crianza confianza"],
     ["¿Y si el negocio ya tiene página?","Si la hizo una agencia o es vieja, ofrece un rediseño con nuestras funciones por los mismos $6,300.",["Cliente ideal",U.kit+"#cliente"],"rediseno pagina"],
     ["¿Es un trabajo formal?","No. Colaboras como vendedor por comisión, sin sueldo fijo, sin horario y sin prestaciones, y por ahora sin contrato firmado: aceptas los términos por escrito en WhatsApp.",["Relación",U.ter+"#relacion"],"trabajo formal sueldo prestaciones contrato empleo horario"],
-    ["¿Solo hacen páginas para restaurantes?","No. Hacemos páginas para cualquier negocio, marca o proyecto. Restaurantes, clínicas, tiendas, despachos o gimnasios son solo ejemplos. Los restaurantes son nuestro caso más completo, y para eventos, cafés y cabañas hay kits por nicho.",["guezherstudio.com",U.site],"restaurantes giros negocios tipo clientes"]
+    ["¿Solo hacen páginas para restaurantes?","No. Hacemos páginas para cualquier negocio, marca o proyecto. Restaurantes, clínicas, tiendas, despachos o gimnasios son solo ejemplos. Los restaurantes son nuestro caso más completo.",["guezherstudio.com",U.site],"restaurantes giros negocios tipo clientes"]
   ];
   const CH=["comisión","meses","descuento","extras","mantenimiento","ejemplo","trabajo formal","giros"];
   $("chips").innerHTML=CH.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
