@@ -127,6 +127,7 @@ footer .brand{font-size:16px}
 .vnav a{flex:none;font:500 13px/1 var(--font);padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap;background:color-mix(in srgb,var(--card) 75%,transparent);transition:border-color .2s,color .2s}
 .vnav a:hover{border-color:var(--acc);color:var(--acc)}
 .vnav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.vnav a.vwa{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
 @media (max-width:900px){.top{flex-direction:column;align-items:flex-start;gap:14px}.vnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vnav::-webkit-scrollbar{display:none}}
 </style>
 </head><body>
@@ -157,7 +158,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
   <header class="hero">
     <div class="top">
       <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/" aria-current="page">Cotizador</a></nav>
+      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/" aria-current="page">Cotizador</a><a class="vwa" href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor</a></nav>
     </div>
     <h1>Arma la <em>cotización</em></h1>
     <p class="lead">Elige lo que necesita el cliente y copia la cotización lista para WhatsApp.</p>

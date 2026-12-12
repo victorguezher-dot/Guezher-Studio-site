@@ -17,6 +17,7 @@
 .vnav a{flex:none;font:500 13px/1 var(--font);padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap;background:color-mix(in srgb,var(--card) 75%,transparent);transition:border-color .2s,color .2s}
 .vnav a:hover{border-color:var(--acc);color:var(--acc)}
 .vnav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.vnav a.vwa{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
 @media (max-width:900px){.top{flex-direction:column;align-items:flex-start;gap:14px}.vnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vnav::-webkit-scrollbar{display:none}}
 </style>
 </head><body>
@@ -171,7 +172,7 @@ footer .wa{color:var(--fg);font-weight:600;border-bottom:1px solid var(--acc);us
   <header class="hero">
     <div class="top">
       <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/" aria-current="page">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a></nav>
+      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/" aria-current="page">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a><a class="vwa" href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor</a></nav>
     </div>
     <h1>Términos para <em>vendedores</em></h1>
     <p class="lead">Cómo ganas, qué te toca hacer, qué puedes prometer y qué no. Léelo completo antes de tu primera llamada. No es un trabajo formal: colaboras por comisión, sin sueldo fijo, sin horario y sin prestaciones.</p>
@@ -186,10 +187,11 @@ footer .wa{color:var(--fg);font-weight:600;border-bottom:1px solid var(--acc);us
     <div class="bz"><div class="core">
       <div class="pkg"><span class="eyebrow" style="align-self:flex-start">Por sitio vendido</span><span class="price">$1,300 <small>MXN</small></span><span class="note">Sobre el sitio base de $6,300 MXN.</span></div>
       <div class="pkg"><span class="eyebrow" style="align-self:flex-start">Cuándo se paga</span><span class="price" style="font-size:24px;line-height:1.15">Cuando el cliente paga</span><span class="note">Si el cliente no paga, no hay comisión. Así protegemos a los dos.</span></div>
-      <div class="pkg"><span class="eyebrow" style="align-self:flex-start">Cómo se paga</span><span class="price" style="font-size:24px;line-height:1.15">Transferencia</span><span class="note">A más tardar 3 días hábiles después de que el pago del cliente llega a Guezher.</span></div>
+      <div class="pkg"><span class="eyebrow" style="align-self:flex-start">Cómo se paga</span><span class="price" style="font-size:24px;line-height:1.15">Transferencia</span><span class="note">A más tardar 3 días hábiles después de que el pago del cliente llega a Guezher, a la cuenta que nos des.</span></div>
     </div></div>
     <dl class="kv">
-      <div><dt>Extras vendidos</dt><dd>15% del precio de cada extra que el cliente compre.</dd></div>
+      <div><dt>Tus datos para el pago</dt><dd>Tu CLABE interbancaria, el nombre de tu banco y el nombre del titular de la cuenta. Mándaselos a Victor por WhatsApp junto con tu mensaje para pedir tu código, así tu primer pago no se retrasa.</dd></div>
+    <div><dt>Extras vendidos</dt><dd>15% del precio de cada extra que el cliente compre.</dd></div>
       <div><dt>Plan de mantenimiento</dt><dd>$425 MXN (50% de $850) cuando el cliente paga su primer mes de mantenimiento. El primer mes del plan es gratis para el cliente, así que esta comisión se paga con el primer mes pagado, no con el gratis.</dd></div>
       <div><dt>Cliente que paga a meses</dt><dd>La comisión de Mercado Pago la paga el cliente, así que tu comisión es la misma en cualquier forma de pago.</dd></div>
       <div><dt>Descuentos</dt><dd>En tus primeras 2 ventas completadas puedes ofrecer hasta 10% de descuento sobre el sitio base ($5,670 en vez de $6,300), y tu comisión sigue siendo $1,300. Después, solo Victor autoriza descuentos.</dd></div>
@@ -223,6 +225,7 @@ footer .wa{color:var(--fg);font-weight:600;border-bottom:1px solid var(--acc);us
       <div><dt>Cómo se vende</dt><dd>Por llamada, también el primer contacto: llamas al negocio, agendas una segunda llamada con quien conteste o la persona a cargo (no siempre es el dueño) y en esa llamada cierras. Agendar o vender por mensaje no funciona, y menos desde una cuenta personal, así que los mensajes solo sirven para confirmar la llamada agendada o mandar material.</dd></div>
       <div><dt>¿Quién hace la llamada de cierre?</dt><dd>Tú, por tu cuenta.</dd></div>
       <div><dt>Ventas en persona</dt><dd>No. Todo se vende por llamada. Nunca recibes dinero.</dd></div>
+    <div><dt>Dónde puedes vender</dt><dd>A negocios de cualquier parte de México y, si tienes la posibilidad, también fuera del país. Los precios son en pesos mexicanos; si el negocio es de otro país, confirma con Victor cómo pagaría antes de cerrar.</dd></div>
     </dl>
   </section>
 
@@ -230,7 +233,7 @@ footer .wa{color:var(--fg);font-weight:600;border-bottom:1px solid var(--acc);us
     <div class="sec-head"><span class="eyebrow">Para evitar choques</span><h2>Cuándo un cliente cuenta como tuyo</h2>
       <p>La comisión es del primer vendedor que le avisa a Victor por WhatsApp que el negocio aceptó una llamada agendada. No tienes que registrar nada antes de llamar. Si crees que alguien del equipo ya le llamó, pregúntale a Victor: dos vendedores llamándole al mismo negocio se ve como acoso.</p></div>
     <dl class="kv">
-      <div><dt>Cómo avisas</dt><dd>WhatsApp a Victor (+52 81 3123 5526) con el nombre del negocio y una captura del mensaje donde confirmaste la llamada agendada. Cuenta la hora de tu mensaje.</dd></div>
+      <div><dt>Cómo avisas</dt><dd>WhatsApp a Victor (<a href="https://wa.me/528131235526" target="_blank" rel="noopener">+52 81 3123 5526</a>) con el nombre del negocio y una captura del mensaje donde confirmaste la llamada agendada. Cuenta la hora de tu mensaje.</dd></div>
       <div><dt>Tus links personalizados</dt><dd>Al aprobar la capacitación recibes tu código. Con él, el Portal del vendedor arma tu link del formulario y un link de WhatsApp a Guezher con "Vengo de parte de [tu nombre]" ya escrito. Lo que llega por ellos queda a tu nombre.</dd></div>
       <div><dt>Cuánto dura</dt><dd>15 días desde tu aviso. Si no se cierra la venta en ese tiempo, el negocio queda libre.</dd></div>
       <div><dt>Negocios que te pasa Guezher</dt><dd>Misma comisión: $1,300.</dd></div>

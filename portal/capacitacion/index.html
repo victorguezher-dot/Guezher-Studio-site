@@ -127,6 +127,7 @@ footer .brand{font-size:16px}
 .vnav a{flex:none;font:500 13px/1 var(--font);padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap;background:color-mix(in srgb,var(--card) 75%,transparent);transition:border-color .2s,color .2s}
 .vnav a:hover{border-color:var(--acc);color:var(--acc)}
 .vnav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.vnav a.vwa{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
 @media (max-width:900px){.top{flex-direction:column;align-items:flex-start;gap:14px}.vnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vnav::-webkit-scrollbar{display:none}}
 </style>
 </head><body>
@@ -161,7 +162,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
   <header class="hero">
     <div class="top">
       <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/" aria-current="page">Capacitación</a><a href="/portal/cotizador/">Cotizador</a></nav>
+      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/" aria-current="page">Capacitación</a><a href="/portal/cotizador/">Cotizador</a><a class="vwa" href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor</a></nav>
     </div>
     <h1>Tu <em>capacitación</em></h1>
     <p class="lead">Tres pasos y un examen de 13 preguntas. Con 12 o más correctas recibes tu código de vendedor y empiezas a vender. No es un trabajo formal: colaboras por comisión, sin sueldo fijo, sin horario y sin prestaciones.</p>
@@ -179,7 +180,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
     <div class="result" id="res" hidden style="margin-top:18px"></div>
   </section>
 
-  <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Dudas: WhatsApp +52 81 3123 5526</span></footer>
+  <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Dudas: <a href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor · +52 81 3123 5526</a></span></footer>
 </div>
 <script>
 {
@@ -218,7 +219,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
   $("check").addEventListener("click",()=>{let ok=0;Q.forEach((q,i)=>{q[1].forEach((_,j)=>$(`o${i}-${j}`).classList.remove("right","wrong"));const a=st.a[i];
       $(`o${i}-${q[2]}`).classList.add("right");if(a!=null&&a!==q[2])$(`o${i}-${a}`).classList.add("wrong");if(a===q[2])ok++;const w=$("w"+i);w.hidden=false;w.textContent=(a===q[2]?"Correcto. ":"La correcta está en verde. ")+q[3]});
     const r=$("res");r.hidden=false;const pass=ok>=Q.length-1;
-    const msg=`Hola Victor, terminé la capacitación de Guezher Studio. Saqué ${ok}/${Q.length} en el examen y completé ${st.p.length} de ${P.length} pasos. ¿Me das mi código de vendedor?`;
+    const msg=`Hola Victor, terminé la capacitación de Guezher Studio. Saqué ${ok}/${Q.length} en el examen y completé ${st.p.length} de ${P.length} pasos. ¿Me das mi código de vendedor?\n\nMis datos para el pago:\nCLABE: \nBanco: \nTitular: `;
     r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span><b>${pass?"Aprobado. Manda este mensaje a Victor:":"Te faltó poco. Repasa el kit y vuelve a intentarlo."}</b>${pass?`<p class="out" id="rm">${esc(msg)}</p><button type="button" class="btn" data-copy="rm">Copiar mensaje</button>`:""}`;
     r.scrollIntoView({block:"nearest"})});
   $("reset").addEventListener("click",()=>{st.a={};save();document.querySelectorAll("#ex input").forEach(x=>x.checked=false);document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));document.querySelectorAll(".why").forEach(w=>w.hidden=true);$("res").hidden=true});
