@@ -96,7 +96,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
 <header class="hero">
   <div class="top">
     <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-    <nav class="vnav" aria-label="Páginas para vendedores"><a href="/vendedores/" aria-current="page">Portal</a><a href="/vendedores/kit/">Kit de ventas</a><a href="/vendedores/terminos/">Términos</a><a href="/vendedores/capacitacion/">Capacitación</a><a href="/vendedores/cotizador/">Cotizador</a><a href="/vendedores/nichos/">Kits por nicho</a></nav>
+    <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/" aria-current="page">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a><a href="/portal/nichos/">Kits por nicho</a></nav>
   </div>
   <h1>Portal del <em>vendedor</em></h1>
   <p class="lead">Empieza aquí. Lo esencial cabe en una pantalla; para todo lo demás, busca tu duda o entra a la herramienta del momento en que vas.</p>
@@ -130,7 +130,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>Lo que paga el cliente</h3>
       <p>$6,300 por transferencia, en un solo pago. Con tarjeta, de contado o a 3, 6, 9 o 12 meses sin intereses por Mercado Pago, se suma su comisión.</p>
       <p class="note">El total exacto por forma de pago, con extras o descuento, sale del Cotizador. Dominio aparte: unos $250 a $350 al año, a nombre del cliente.</p>
-      <a class="btn" style="align-self:flex-start" href="/vendedores/cotizador/">Abrir el Cotizador</a>
+      <a class="btn" style="align-self:flex-start" href="/portal/cotizador/">Abrir el Cotizador</a>
     </div>
     <div class="card"><h3>Reglas de oro</h3>
       <ol class="rules" style="margin-top:10px">
@@ -229,11 +229,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-co
 {
   const $=id=>document.getElementById(id);
   const U={
-    kit:"/vendedores/kit/",
-    ter:"/vendedores/terminos/",
-    cap:"/vendedores/capacitacion/",
-    cot:"/vendedores/cotizador/",
-    nic:"/vendedores/nichos/",
+    kit:"/portal/kit/",
+    ter:"/portal/terminos/",
+    cap:"/portal/capacitacion/",
+    cot:"/portal/cotizador/",
+    nic:"/portal/nichos/",
     caso:"https://www.guezherstudio.com/#strip",
     demo:"https://artesanosdelacarne.com",
     site:"https://www.guezherstudio.com"
@@ -325,5 +325,5 @@ Sus datos llegan directo a Guezher Studio. Con eso tenemos su página en unos 7 
   draw();
 }
 </script>
-<script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/vendedores"))a.removeAttribute("target")},true)}</script>
+<script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/portal"))a.removeAttribute("target")},true)}</script>
 </body></html>

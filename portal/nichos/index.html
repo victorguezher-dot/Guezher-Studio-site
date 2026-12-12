@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capacitación · Guezher Studio</title>
+<title>Kits por nicho · Guezher Studio</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -136,94 +136,87 @@ function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText
 try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var el=document.getElementById(b.dataset.copy);if(el)copyTxt(el.innerText,b)});}</script>
 <style>
-.path{display:flex;flex-direction:column;gap:10px}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 18px}
-.step input{width:24px;height:24px;min-height:0;accent-color:var(--acc)}
-.step p{font-size:14px;color:var(--mut)}
-.step.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
-.step.done h3{text-decoration:line-through;text-decoration-color:var(--mut)}
-.bar{height:10px;border-radius:999px;background:var(--shell);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s var(--ease)}
-.q{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px}
-.q legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
-.q fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.opt{flex-direction:row;align-items:center;gap:10px;font-weight:400;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px;cursor:pointer;background:var(--bg)}
-.opt input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--acc)}
-.opt.right{border-color:var(--ok);background:var(--oks)}
-.opt.wrong{border-color:var(--bad)}
-.why{font-size:14px;color:var(--mut)}
-.result{border-radius:24px;background:var(--fg);color:var(--bg);padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.result .big{color:var(--bg)}
-.result .out{background:rgba(127,127,127,.18);color:var(--bg)}
-.result .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.tabs{position:sticky;top:0;z-index:10;padding:10px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-block:-28px}
+.hero2{border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;color:#F7F2EA}
+.hero2 h2{color:#fff}.hero2 p{color:rgba(255,255,255,.82);max-width:56ch}
+.hero2 .nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hero2 .nums div{background:rgba(0,0,0,.22);border-radius:18px;padding:14px 16px}
+.hero2 .nums b{display:block;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;line-height:1.05}
+.hero2 .nums span{font-size:13px;color:rgba(255,255,255,.8)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.qa div{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+.qa b{font-size:15px}.qa span{font-size:14px;color:var(--mut)}.qa span em{font-style:normal;color:var(--acc);font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feats .card h3{font-size:17px}
+.b{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.b.ready{color:var(--ok);background:var(--oks)}.b.soon{color:var(--acc);background:var(--accs)}.b.quote{color:var(--mut);border:1px solid var(--line)}
+.niche{display:flex;flex-direction:column;gap:44px}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.qa,.feats{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
   <header class="hero">
     <div class="top">
       <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
-      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/vendedores/">Portal</a><a href="/vendedores/kit/">Kit de ventas</a><a href="/vendedores/terminos/">Términos</a><a href="/vendedores/capacitacion/" aria-current="page">Capacitación</a><a href="/vendedores/cotizador/">Cotizador</a><a href="/vendedores/nichos/">Kits por nicho</a></nav>
+      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/">Portal</a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/">Capacitación</a><a href="/portal/cotizador/">Cotizador</a><a href="/portal/nichos/" aria-current="page">Kits por nicho</a></nav>
     </div>
-    <h1>Tu <em>capacitación</em></h1>
-    <p class="lead">Tres pasos y un examen de 13 preguntas. Con 12 o más correctas recibes tu código de vendedor y empiezas a vender. No es un trabajo formal: colaboras por comisión, sin sueldo fijo, sin horario y sin prestaciones.</p>
+    <h1>Kits por <em>nicho</em></h1>
+    <p class="lead">El proceso, los precios y las reglas son los mismos del Kit de ventas: se vende por teléfono, también el primer contacto: llamas al negocio, agendas una segunda llamada con quien conteste o con la persona a cargo (no siempre es el dueño) y en esa llamada cierras. Aquí cambia a quién buscar, qué preguntar, qué funciones vender y qué explicar. Recuerda que hacemos páginas para cualquier negocio, marca o proyecto: estos son solo los nichos con kit propio.</p>
   </header>
-
-  <section>
-    <div class="sec-head"><span class="eyebrow">Paso a paso</span><h2>Ruta</h2><div class="bar" style="width:min(360px,100%)"><i id="pb"></i></div><span class="note" id="pn">0 de 3</span></div>
-    <div class="path" id="path"></div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="eyebrow">Para recibir tu código</span><h2>Examen</h2><p>Contesta sin ver el kit. Al revisar te decimos por qué es la respuesta correcta.</p></div>
-    <form id="ex" style="display:flex;flex-direction:column;gap:12px"></form>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn" id="check">Revisar respuestas</button><button type="button" class="btn ghost" id="reset">Empezar de nuevo</button></div>
-    <div class="result" id="res" hidden style="margin-top:18px"></div>
-  </section>
-
-  <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Dudas: WhatsApp +52 81 3123 5526</span></footer>
+  <div class="tabs"><div class="seg" id="tabs" role="tablist" aria-label="Nichos"></div></div>
+  <div id="view" class="niche"></div>
+  <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Uso interno</span></footer>
 </div>
 <script>
 {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const P=[
-    ["Lee el Kit de ventas","Proceso, cliente ideal, funciones, objeciones y precios.","/vendedores/kit/"],
-    ["Lee los Términos para vendedores","Tu comisión, qué puedes prometer y qué no.","/vendedores/terminos/"],
-    ["Practica la llamada para agendar","Elige 3 negocios reales y prepara cómo los abordarías con tus palabras, con los consejos del Kit. Practícalo en voz alta antes de tu primera llamada.","/vendedores/kit/#proceso"]
-  ];
-  const Q=[
-    ["¿Cuánto cuesta la página completa?",["$6,300 MXN en un solo pago","$6,300 más $850 obligatorios al mes","$4,500 de anticipo y el resto al entregar"],0,"Pago único por transferencia. Con Mercado Pago se suma su comisión. El mantenimiento de $850 es opcional."],
-    ["¿Cuándo paga el cliente?",["Al confirmar, como anticipo","Cuando ve su página terminada y le gusta","La mitad al inicio y la mitad al final"],1,"Sin anticipo: es nuestra mejor respuesta a la desconfianza."],
-    ["El cliente te ofrece pagarte a ti en efectivo. ¿Qué haces?",["Lo recibo y se lo deposito a Victor","Acepto solo si me da recibo","Nunca: los pagos van solo a la cuenta oficial de Guezher"],2,"Sin excepciones. Recibir dinero a tu nombre termina el acuerdo."],
-    ["¿Cuándo recibes tu comisión?",["Cuando el cliente dice que sí","Cuando el cliente paga","Al final del mes, aunque no pague"],1,"Si el cliente no paga, no hay comisión. Te llega por transferencia en máximo 3 días hábiles."],
-    ["El cliente pide una función que no está en el kit. ¿Qué haces?",["Le digo que sí se puede y que va incluida","Le digo que se cotiza y le paso a Victor lo que pidió","Le prometo que estará en 7 días"],1,"Solo se promete lo que está en el kit; lo demás se cotiza con Victor."],
-    ["¿Cuál de estas cosas NO incluye la página?",["Hospedaje","Manejo de sus redes sociales","Menú que el cliente actualiza"],1,"Tampoco fotos profesionales ni publicidad pagada. El logo es un extra que se cotiza."],
-    ["¿Quién paga el dominio y a nombre de quién queda?",["Guezher, a nombre de Guezher","El cliente, a su nombre","El vendedor, y luego se lo cobra"],1,"Así el cliente siempre tiene el control."],
-    ["¿Cómo aseguras que la comisión de un negocio sea tuya?",["Le aviso a Victor por WhatsApp, con captura de la confirmación, en cuanto el negocio acepta la llamada agendada","Cerrando la venta lo más rápido posible","Llamándole antes que nadie"],0,"Cuenta el primer aviso a Victor, y vale 15 días desde ese mensaje."],
-    ["El cliente dice \"déjeme pensarlo\".",["Le bajo el precio para cerrar hoy","Le pregunto qué parte le gustaría pensar","Le escribo todos los días hasta que conteste"],1,"Así sabes qué resolver. El descuento es para cerrar después de resolver sus dudas, no para evitarlas."],
-    ["¿Cómo se vende una página de Guezher?",["Por mensajes de Instagram desde mi cuenta","Llamo al negocio, agendo una segunda llamada con quien conteste o la persona a cargo, y en esa llamada cierro","Mando el precio por WhatsApp y espero"],1,"Los mensajes de Instagram casi no convierten. Si nadie contesta al llamar, haces un solo intento más otro día y a otra hora."],
-    ["El cliente pide pedidos por WhatsApp con carrito y un logo. ¿Cuánto le dices que cuestan?",["Le doy un precio que me parezca razonable","Que se cotizan: le paso a Victor lo que pidió y él manda el precio","Que van incluidos para cerrar la venta"],1,"Los extras no tienen precio a la vista. Ganas 15% de cada extra que se venda."],
-    ["¿Cuándo puedes ofrecer descuento sin pedirle permiso a Victor?",["Nunca","Hasta 10% sobre el sitio base, solo en mis primeras 2 ventas","Cuando el cliente diga que está caro"],1,"Solo para cerrar en la llamada y nunca en la primera llamada. Tu comisión sigue siendo $1,300."],
-    ["El cliente te pide que tú le llenes el formulario con sus datos. ¿Qué haces?",["Le pido sus datos por WhatsApp y lo lleno yo","Le mando mi link personalizado para que lo envíe él a Guezher, o le pido a Victor que se lo mande","Le pido capturas de su menú y se las paso a Victor después"],1,"El formulario solo se envía a Guezher Studio y tu link lleva tu código, así la comisión queda a tu nombre sin que tú juntes datos del cliente. Después avísale a Victor qué negocio lo envió."]
-  ];
-  let st={p:[],a:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem("gz-cap")||"{}"))}catch(e){}
-  st.p=(Array.isArray(st.p)?st.p:[]).filter(i=>i<P.length);
-  const save=()=>{try{localStorage.setItem("gz-cap",JSON.stringify(st))}catch(e){}};
-  function drawPath(){
-    $("path").innerHTML=P.map((p,i)=>`<div class="step${st.p.includes(i)?" done":""}"><input type="checkbox" aria-label="Paso ${i+1} hecho" data-p="${i}"${st.p.includes(i)?" checked":""}><div><h3>${i+1}. ${esc(p[0])}</h3><p>${esc(p[1])}</p></div>${p[2]?`<a class="btn ghost" href="${p[2]}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`).join("");
-    $("pb").style.width=(st.p.length/P.length*100)+"%";$("pn").textContent=`${st.p.length} de ${P.length}`;
+  const K={
+    eventos:{name:"Salones y jardines",bg:"linear-gradient(135deg,#6B4A35,#3A2A20)",
+      title:"Eventos: tu mejor nicho hoy",
+      why:"Muchos salones y jardines no tienen página web. Sus clientes comparan fotos, paquetes y fechas antes de llamar, y eso hoy se resuelve con mil mensajes.",
+      yes:["Salón o jardín independiente con Instagram o Facebook activo","Buenas fotos de eventos reales","Bodas, XV años, bautizos o eventos de empresa","Tienen un teléfono que contestan (en Google o en su perfil)"],
+      no:["Hoteles y cadenas de banquetes","Lugares que solo rentan sin servicios","Perfiles sin publicaciones en meses"],
+      qa:[["¿Cuántas veces al día les preguntan si tienen una fecha libre?","Muchas → <em>Calendario de fechas ocupadas</em>"],["¿Cómo mandan sus precios?","Por PDF o mensaje → <em>Paquetes con fotos</em>"],["¿Qué datos necesitan para cotizar?","Fecha, invitados, tipo → <em>Cotización por WhatsApp</em>"],["¿Hacen bodas, XV y empresas?","Sí → <em>Una sección por tipo de evento</em>"],["¿Les cuesta explicar cómo llegar?","Sí → <em>Mapa y cómo llegar</em>"],["¿Qué temporada viene fuerte?","Lo que digan define el mensaje"]],
+      feats:[["Calendario de fechas ocupadas","El cliente ve si su fecha está libre antes de escribir.","ready"],["Cotización por WhatsApp","Llega con fecha, invitados, tipo de evento y presupuesto.","ready"],["Paquetes con fotos","Cada paquete con lo que incluye y desde cuánto.","ready"],["Secciones por evento","Bodas, XV años y empresas, cada una con sus fotos.","ready"],["Una noche en el lugar","Línea del tiempo de cómo se vive un evento ahí.","ready"],["Recorrido en video","Video corto del lugar en la portada.","ready"]],
+      obj:[["\"Nos llegan clientes por recomendación.\"","Que eso es bueno y la página no lo reemplaza, lo cierra: quien llega recomendado busca fotos, paquetes y fechas antes de llamar."],["\"Nuestros precios cambian según el evento.\"","Que por eso se muestran como \"desde\", y la cotización exacta le llega por WhatsApp con todos los datos."],["\"Ya tenemos Facebook con fotos.\"","Que en Facebook las fotos se pierden entre publicaciones; en la página quedan ordenadas por tipo de evento, con el calendario a un lado."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]},
+    cafes:{name:"Cafés y pastelerías",bg:"linear-gradient(135deg,#8A5F3C,#4A3222)",
+      title:"Cafés y pastelerías: menú al día",
+      why:"Muchos viven de Instagram. La página ordena su menú y su horario, y quien los busca en Google llega directo a su puerta.",
+      yes:["Café de especialidad o pastelería con local propio","Hacen pasteles por encargo","Cambian seguido su menú o sus sabores","Fotos bonitas en Instagram"],
+      no:["Franquicias de café","Puestos sin local","Negocios que solo venden por apps"],
+      qa:[["¿Cambian sabores o temporada?","Sí → <em>Menú que ellos actualizan</em>"],["¿La gente sabe a qué hora abren?","No siempre → <em>Abierto ahora</em>"],["¿Tienen clientes que vuelven seguido?","Sí → <em>Club de clientes con cupón</em> (extra, se cotiza)"],["¿Tienen mesas en el local?","Sí → <em>Menú QR</em>"],["¿Qué fecha viene fuerte?","Diciembre, 14 de febrero, 10 de mayo"]],
+      feats:[["Menú que ellos actualizan","Desde una hoja de Google, en su celular.","ready"],["Abierto ahora","La página dice sola si está abierto.","ready"],["Menú QR para mesas","Mismo menú, siempre al día.","ready"],["Club de clientes","WhatsApp o correo a cambio de un cupón.","quote"]],
+      obj:[["\"Todo lo vendemos en el local.\"","Que justo por eso sirve: quien busca \"café cerca de mí\" en Google llega a su puerta, con horario y cómo llegar."],["\"Está caro para un café.\"","Conéctalo con los clientes nuevos que lo encuentran en Google: con unos cuantos se paga. Y puede pagarse a meses con tarjeta."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]},
+    cabanas:{name:"Cabañas y hoteles boutique",bg:"linear-gradient(135deg,#3F5A4A,#22332A)",
+      title:"Cabañas: reservas directas, sin comisión",
+      why:"La mayoría ya tiene algo de página, así que aquí la venta es otra: reservas directas para no pagar comisión de plataformas, o un rediseño de una página vieja.",
+      yes:["Cabañas o hotel boutique donde se decide en el mismo lugar","Están en Airbnb o Booking y pagan comisión","Página vieja, lenta o que no se ve bien en celular","Destino de fin de semana con temporadas"],
+      no:["Hoteles de cadena","Lugares administrados por una agencia","Una sola habitación en renta"],
+      qa:[["¿Cuántas reservas les llegan por plataformas?","Muchas → <em>Reservas directas por WhatsApp</em>"],["¿Su página actual se ve bien en celular?","No → <em>Rediseño</em>"],["¿Qué puente o temporada viene?","Lo que digan define el mensaje"]],
+      feats:[["Reservas directas por WhatsApp","Fechas, personas y cabaña en un solo mensaje.","ready"],["Disponibilidad","Fechas ocupadas a la vista.","ready"],["Cómo llegar","Mapa y tips para el camino.","ready"]],
+      obj:[["\"Ya estamos en Airbnb y Booking.\"","Que sigan ahí: la página es para que quien ya los conoce, o regresa, reserve directo y no paguen comisión en esa reserva."],["\"Ya tenemos página.\"","Pregúntale si le llegan reservas por ella. Si no, el rediseño se paga con pocas reservas directas."],["\"Nos da miedo manejar reservas sin plataforma.\"","Que el mensaje le llega completo por WhatsApp y confirma como ya lo hace por teléfono, con su anticipo."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]}
+  };
+  const keys=Object.keys(K);let cur=keys[0];try{const h=location.hash.slice(1);if(K[h])cur=h;else{const s=localStorage.getItem("gz-nicho");if(K[s])cur=s}}catch(e){}
+  function draw(){const k=K[cur];
+    $("tabs").innerHTML=keys.map(x=>`<button type="button" role="tab" aria-selected="${x===cur}" aria-pressed="${x===cur}" data-k="${x}">${esc(K[x].name)}</button>`).join("");
+    const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+    $("view").innerHTML=`
+    <section class="hero2" style="background:${k.bg}"><div style="display:flex;flex-direction:column;gap:12px"><h2>${esc(k.title)}</h2><p>${esc(k.why)}</p></div></section>
+    <section><div class="sec-head"><span class="eyebrow">Perfil</span><h2>A quién buscar</h2></div><div class="two"><div class="box yes"><h3>Sí</h3><ul>${li(k.yes)}</ul></div><div class="box no"><h3>No</h3><ul>${li(k.no)}</ul></div></div></section>
+    <section><div class="sec-head"><span class="eyebrow">Escuchar primero</span><h2>Qué preguntar</h2><p>Pregunta, escucha y ofrece solo lo que resuelve lo que te dijeron.</p></div><div class="qa">${k.qa.map(q=>`<div><b>"${esc(q[0])}"</b><span>${q[1]}</span></div>`).join("")}</div></section>
+    <section><div class="sec-head"><span class="eyebrow">Catálogo</span><h2>Funciones que venden</h2><p>Solo promete como hecho lo que está marcado como Lista. Lo que es extra se cotiza con Victor: no des precio.</p></div><div class="feats">${k.feats.map(f=>`<div class="card"><span class="b ${f[2]}">${f[2]==="ready"?"Lista":f[2]==="quote"?"Extra · se cotiza":"En la demo nueva"}</span><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}</div></section>
+    <section><div class="sec-head"><span class="eyebrow">Qué explicar</span><h2>Objeciones de este nicho</h2><p>Lo que conviene explicar; dilo con tus palabras.</p></div>${k.obj.map(o=>`<details><summary>${esc(o[0])}</summary><div class="ans"><p class="quote">${esc(o[1])}</p></div></details>`).join("")}</section>
+    <section><div class="sec-head"><span class="eyebrow">Material</span><h2>Qué mostrar</h2></div><div class="box"><h3>${esc(k.demo[0])}</h3><p class="note" style="font-size:15px">${esc(k.demo[1])}</p><a class="btn ghost" style="align-self:flex-start" href="https://artesanosdelacarne.com" target="_blank" rel="noopener">Abrir</a></div>
+      <p class="note" style="margin-top:12px">Precio: el mismo sitio base de $6,300. Las funciones extra se cotizan con Victor.</p></section>`;
   }
-  $("ex").innerHTML=Q.map((q,i)=>`<div class="q"><fieldset><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="opt" id="o${i}-${j}"><input type="radio" name="q${i}" value="${j}"${st.a[i]==j?" checked":""}>${esc(o)}</label>`).join("")}</fieldset><p class="why" id="w${i}" hidden></p></div>`).join("");
-  document.addEventListener("change",e=>{const c=e.target.closest("[data-p]");if(c){const i=+c.dataset.p;st.p=c.checked?[...new Set([...st.p,i])]:st.p.filter(x=>x!==i);save();drawPath();return}
-    if(e.target.name&&e.target.name[0]==="q"){st.a[e.target.name.slice(1)]=+e.target.value;save()}});
-  $("check").addEventListener("click",()=>{let ok=0;Q.forEach((q,i)=>{q[1].forEach((_,j)=>$(`o${i}-${j}`).classList.remove("right","wrong"));const a=st.a[i];
-      $(`o${i}-${q[2]}`).classList.add("right");if(a!=null&&a!==q[2])$(`o${i}-${a}`).classList.add("wrong");if(a===q[2])ok++;const w=$("w"+i);w.hidden=false;w.textContent=(a===q[2]?"Correcto. ":"La correcta está en verde. ")+q[3]});
-    const r=$("res");r.hidden=false;const pass=ok>=Q.length-1;
-    const msg=`Hola Victor, terminé la capacitación de Guezher Studio. Saqué ${ok}/${Q.length} en el examen y completé ${st.p.length} de ${P.length} pasos. ¿Me das mi código de vendedor?`;
-    r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span><b>${pass?"Aprobado. Manda este mensaje a Victor:":"Te faltó poco. Repasa el kit y vuelve a intentarlo."}</b>${pass?`<p class="out" id="rm">${esc(msg)}</p><button type="button" class="btn" data-copy="rm">Copiar mensaje</button>`:""}`;
-    r.scrollIntoView({block:"nearest"})});
-  $("reset").addEventListener("click",()=>{st.a={};save();document.querySelectorAll("#ex input").forEach(x=>x.checked=false);document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));document.querySelectorAll(".why").forEach(w=>w.hidden=true);$("res").hidden=true});
-  drawPath();
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("gz-nicho",cur);history.replaceState(null,"","#"+cur)}catch(x){}draw();window.scrollTo({top:0})});
+  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(K[h]&&h!==cur){cur=h;draw()}});
+  draw();
 }
 </script>
-<script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/vendedores"))a.removeAttribute("target")},true)}</script>
+<script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/portal"))a.removeAttribute("target")},true)}</script>
 </body></html>
