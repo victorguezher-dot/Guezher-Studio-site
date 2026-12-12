@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-co
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   const MOM=[
-    ["Antes de llamar","Elige bien: negocio independiente, buenas reseñas, sin página o con una vieja, y un teléfono que contesten.",[["Cliente ideal",U.kit+"#cliente"]]],
+    ["Antes de llamar","Busca negocios principalmente en Google Maps, por giro y zona, y saca el teléfono de su perfil. Elige bien: negocio independiente, buenas reseñas, sin página o con una vieja, y un teléfono que contesten.",[["Cómo buscar",U.kit+"#proceso"],["Cliente ideal",U.kit+"#cliente"]]],
     ["Llamada para agendar","Llama al negocio y pide 15 minutos con quien conteste o la persona a cargo. Apóyate en el caso de La Crianza 1939 (más de 24 mil seguidores solo en Facebook y una gran experiencia con nosotros) y deja los detalles para la llamada agendada. Si aceptan, confirma por WhatsApp con capturas de La Crianza y avisa a Victor.",[["Consejos del Kit",U.kit+"#proceso"],["Caso La Crianza",U.caso]]],
     ["La llamada agendada","Pregunta primero y escucha. Pídele que abra guezherstudio.com mientras hablan para ver los ejemplos, empezando por La Crianza, y ofrece solo lo que resuelve lo que te dijo. El sitio es tu apoyo: tú llevas la venta.",[["guezherstudio.com",U.site],["Objeciones",U.kit+"#objeciones"],["Funciones",U.kit+"#funciones"]]],
     ["Cerrar en la llamada","Total exacto por forma de pago, extras y descuento. Cierra antes de colgar.",[["Cotizador",U.cot]]],
@@ -298,11 +298,12 @@ Sus datos llegan directo a Guezher Studio. Con eso tenemos su página en unos 7 
     ["¿Qué es el plan de mantenimiento?","Opcional, $850 al mes: 4 cambios al mes, asesoría y descuento si rediseñamos todo. El primer mes va incluido. Sin plan, el sitio sigue funcionando y cada cambio cuesta $200.",["Precios",U.kit+"#precios"],"mantenimiento mensualidad cambios"],
     ["¿Cómo sé que la comisión queda a mi nombre?","Usa tus links personalizados (arriba, en Tus links): el del formulario lleva tu código y el de WhatsApp a Guezher ya dice que viene de tu parte. Lo que llegue por ellos queda a tu nombre. Y avísale a Victor en cuanto el negocio acepte la llamada agendada.",["Tus links","#links"],"link codigo comision whatsapp formulario"],
     ["¿Qué ejemplo le enseño?","La Crianza 1939. Para que te den la llamada, apóyate en su caso: un negocio real, con más de 24 mil seguidores solo en Facebook, que tuvo una gran experiencia con nosotros. Deja los detalles para la llamada agendada y ahí pídele que abra su sección en guezherstudio.com o su sitio, artesanosdelacarne.com.",["Caso La Crianza",U.caso],"demo ejemplo muestra crianza confianza"],
+    ["¿De dónde saco los números para llamar?","Principalmente de Google Maps: busca por giro y zona (por ejemplo, \"restaurantes en [colonia]\"), abre el perfil del negocio y saca el teléfono de ahí. A veces Guezher comparte listas de negocios, pero son ocasionales y sin fecha fija, así que no esperes a tenerlas para empezar.",["Cómo buscar",U.kit+"#proceso"],"numeros telefono lista listas google maps buscar negocios prospectos"],
     ["¿Y si el negocio ya tiene página?","Si la hizo una agencia o es vieja, ofrece un rediseño con nuestras funciones por los mismos $6,300.",["Cliente ideal",U.kit+"#cliente"],"rediseno pagina"],
     ["¿Es un trabajo formal?","No. Colaboras como vendedor por comisión, sin sueldo fijo, sin horario y sin prestaciones, y por ahora sin contrato firmado: aceptas los términos por escrito en WhatsApp.",["Relación",U.ter+"#relacion"],"trabajo formal sueldo prestaciones contrato empleo horario"],
     ["¿Solo hacen páginas para restaurantes?","No. Hacemos páginas para cualquier negocio, marca o proyecto. Restaurantes, clínicas, tiendas, despachos o gimnasios son solo ejemplos. Los restaurantes son nuestro caso más completo.",["guezherstudio.com",U.site],"restaurantes giros negocios tipo clientes"]
   ];
-  const CH=["comisión","meses","descuento","extras","mantenimiento","ejemplo","trabajo formal","giros"];
+  const CH=["números","comisión","meses","descuento","extras","mantenimiento","ejemplo","trabajo formal","giros"];
   $("chips").innerHTML=CH.map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 
   const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
