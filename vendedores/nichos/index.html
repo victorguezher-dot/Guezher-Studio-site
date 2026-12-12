@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kits por nicho · Guezher Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: calm, confident studio; IDEA: the Guezher sales folder; PICTURE: each tool is the picture;
+   COLOUR+TYPE: Guezher tokens (hueso, tinta, latón), Schibsted Grotesk; LAYOUT: one reading column, sticky section chips */
+:root{color-scheme:light dark;--bg:light-dark(#F3EFE8,#121212);--fg:light-dark(#121212,#F3EFE8);--mut:light-dark(#6B665E,#A39D92);--card:light-dark(#F7F4EE,#1A1918);--line:light-dark(rgba(18,18,18,.13),rgba(243,239,232,.13));--shell:light-dark(rgba(18,18,18,.05),rgba(243,239,232,.05));--acc:light-dark(#8A5F22,#C08A3E);--accs:rgba(192,138,62,.16);--ok:light-dark(#3F6B3A,#9CC892);--oks:light-dark(rgba(63,107,58,.12),rgba(156,200,146,.12));--bad:light-dark(#9A3B2E,#E39A8C);--font:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-left,0px)) 90px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{margin:0;text-wrap:balance}p{margin:0}a{color:inherit}
+.brand{display:inline-flex;align-items:center;gap:9px;line-height:1;font-size:19px;text-decoration:none}
+.brand svg{width:24px;height:22px;flex:none}.brand b{font-weight:600;letter-spacing:-.035em}.brand span{color:var(--mut);letter-spacing:-.02em}
+.tag{display:inline-block;padding:6px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.hero{display:flex;flex-direction:column;gap:20px;padding-top:12px}
+h1{font:600 clamp(36px,6.4vw,64px)/1.02 var(--font);letter-spacing:-.04em;max-width:18ch}
+.lead{color:var(--mut);max-width:60ch;font-size:18px}
+h2{font:600 clamp(26px,3.6vw,38px)/1.08 var(--font);letter-spacing:-.03em}
+h3{font:600 19px/1.25 var(--font);letter-spacing:-.02em}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:22px}
+.sec-head p{color:var(--mut);max-width:62ch}
+nav.jump{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-block:-32px}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:none;text-decoration:none;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+nav.jump a:hover{border-color:var(--acc);color:var(--acc)}
+.todo{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--acc);color:var(--acc);border-radius:10px;padding:2px 9px;font-size:13px;font-weight:600;background:var(--accs)}
+.todo::before{content:"Por definir ·";font-size:11px;opacity:.85}
+.todo:empty::before{content:"Por definir"}
+.box{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:12px}
+.box ul,.box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:15px}
+.box.yes h3{color:var(--ok)}.box.no h3{color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--mut);font-size:15px}
+.big{font:600 clamp(34px,5vw,52px)/1 var(--font);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--acc);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.flow{list-style:none;margin:0 0 0 16px;padding:0;counter-reset:s;border-left:1px solid var(--line)}
+.flow li{position:relative;padding:0 0 24px 30px;display:flex;flex-direction:column;gap:5px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:-16px;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:13px;font-weight:600}
+.flow p{color:var(--mut);font-size:15px;max-width:62ch}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card)}
+details+details{margin-top:10px}
+summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:600;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:22px;font-weight:400;color:var(--mut)}
+details[open] summary::after{content:"–";color:var(--acc)}
+details .ans{padding:0 18px 18px;display:flex;flex-direction:column;gap:8px;color:var(--mut);font-size:15px}
+.quote{background:var(--accs);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--fg)}
+/* forms */
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+label small{color:var(--mut);font-weight:400}
+input,select,textarea{font:400 16px var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.check{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.check input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);font:600 14px var(--font);cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--fg);border-color:var(--line)}
+.btn:hover{opacity:.88}
+.out{white-space:pre-wrap;background:var(--accs);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:22px;background:var(--shell);border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--mut);font:500 14px var(--font);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.kv div{background:var(--card);padding:15px 18px;display:flex;flex-direction:column;gap:3px}
+.kv dt{font-size:13px;color:var(--mut)}.kv dd{margin:0;font-size:15px}
+.ph{border:1px dashed var(--line);border-radius:18px;min-height:200px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:20px;background:repeating-linear-gradient(135deg,transparent 0 12px,var(--shell) 12px 24px)}
+footer{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.sel{user-select:all;color:var(--fg);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:820px){.two,.three,.fields,.kv{grid-template-columns:minmax(0,1fr)}.wrap{gap:54px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><style>
+/* Mismo diseño que Términos para vendedores */
+:root{color-scheme:light;--bg:#F3EFE8;--fg:#121212;--ink:#121212;--mut:#6B665E;--card:#F7F4EE;--line:rgba(18,18,18,.13);--shell:rgba(18,18,18,.05);--hi:rgba(255,255,255,.9);--acc:#8A5F22;--accs:rgba(192,138,62,.16);--ok:#3F6B3A;--oks:rgba(63,107,58,.12);--ease:cubic-bezier(.32,.72,0,1);--font:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#F3EFE8;--ink:#F3EFE8;--mut:#A39D92;--card:#1A1918;--line:rgba(243,239,232,.13);--shell:rgba(243,239,232,.05);--hi:rgba(255,255,255,.07);--acc:#C08A3E;--accs:rgba(192,138,62,.16);--ok:#9CC892;--oks:rgba(156,200,146,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--fg:#F3EFE8;--ink:#F3EFE8;--mut:#A39D92;--card:#1A1918;--line:rgba(243,239,232,.13);--shell:rgba(243,239,232,.05);--hi:rgba(255,255,255,.07);--acc:#C08A3E;--ok:#9CC892;--oks:rgba(156,200,146,.12);color-scheme:dark}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:25}
+.wrap{max-width:1080px;margin:0 auto;padding-block:30px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:72px}
+.brand{display:inline-flex;align-items:center;gap:9px;line-height:1;font-size:19px}
+.brand svg{width:24px;height:22px;flex:none}
+.brand b{font-weight:600;letter-spacing:-.035em}
+.brand span{color:var(--mut);letter-spacing:-.02em}
+.eyebrow{display:inline-block;padding:6px 13px;border-radius:999px;border:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+a.eyebrow:hover{border-color:var(--acc);color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.hero{display:flex;flex-direction:column;gap:22px;padding-top:20px}
+h1{font:600 clamp(40px,7vw,76px)/.98 var(--font);letter-spacing:-.045em;max-width:15ch;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);max-width:58ch;font-size:18px}
+h2{font:600 clamp(28px,4vw,40px)/1.05 var(--font);letter-spacing:-.035em}
+h3{font:600 20px/1.2 var(--font);letter-spacing:-.025em}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}
+.sec-head p{color:var(--mut);max-width:62ch}
+.card,.box{border-radius:22px;box-shadow:inset 0 1px 0 var(--hi)}
+.kv dt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+details[open]{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+footer{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+footer .brand{font-size:16px}
+@media (max-width:820px){.wrap{gap:60px}}
+</style>
+<style>
+/* fondo de marca: las hojas del logo, fijas en la esquina */
+.bgl{position:fixed;z-index:-1;pointer-events:none;width:min(78vw,520px);height:auto;right:-4%;bottom:-2%;transform:rotate(-6deg)}
+.bgl .l1{fill:rgba(18,18,18,.045)}.bgl .l2{fill:rgba(192,138,62,.13)}
+@media (prefers-color-scheme:dark){.bgl .l1{fill:rgba(243,239,232,.05)}.bgl .l2{fill:rgba(192,138,62,.14)}}
+@media print{.bgl{display:none}}
+</style>
+<style>
+/* menú de las páginas de vendedores */
+.top{align-items:center}
+.vnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vnav a{flex:none;font:500 13px/1 var(--font);padding:9px 13px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap;background:color-mix(in srgb,var(--card) 75%,transparent);transition:border-color .2s,color .2s}
+.vnav a:hover{border-color:var(--acc);color:var(--acc)}
+.vnav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media (max-width:900px){.top{flex-direction:column;align-items:flex-start;gap:14px}.vnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vnav::-webkit-scrollbar{display:none}}
+</style>
+</head><body>
+<svg class="bgl" viewBox="20 24 67 60" aria-hidden="true"><path class="l1" d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z"/><path class="l2" d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z"/></svg>
+<script>{window.copyTxt=function(t,b){var o=b.textContent;function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent=o},1400)}
+function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var el=document.getElementById(b.dataset.copy);if(el)copyTxt(el.innerText,b)});}</script>
+<style>
+.tabs{position:sticky;top:0;z-index:10;padding:10px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-block:-28px}
+.hero2{border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;color:#F7F2EA}
+.hero2 h2{color:#fff}.hero2 p{color:rgba(255,255,255,.82);max-width:56ch}
+.hero2 .nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hero2 .nums div{background:rgba(0,0,0,.22);border-radius:18px;padding:14px 16px}
+.hero2 .nums b{display:block;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;line-height:1.05}
+.hero2 .nums span{font-size:13px;color:rgba(255,255,255,.8)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.qa div{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+.qa b{font-size:15px}.qa span{font-size:14px;color:var(--mut)}.qa span em{font-style:normal;color:var(--acc);font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feats .card h3{font-size:17px}
+.b{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.b.ready{color:var(--ok);background:var(--oks)}.b.soon{color:var(--acc);background:var(--accs)}.b.quote{color:var(--mut);border:1px solid var(--line)}
+.niche{display:flex;flex-direction:column;gap:44px}
+@media (max-width:900px){.hero2{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.qa,.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <header class="hero">
+    <div class="top">
+      <span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span>
+      <nav class="vnav" aria-label="Páginas para vendedores"><a href="/vendedores/">Portal</a><a href="/vendedores/kit/">Kit de ventas</a><a href="/vendedores/terminos/">Términos</a><a href="/vendedores/capacitacion/">Capacitación</a><a href="/vendedores/cotizador/">Cotizador</a><a href="/vendedores/nichos/" aria-current="page">Kits por nicho</a></nav>
+    </div>
+    <h1>Kits por <em>nicho</em></h1>
+    <p class="lead">El proceso, los precios y las reglas son los mismos del Kit de ventas: se vende por teléfono, también el primer contacto: llamas al negocio, agendas una segunda llamada con quien conteste o con la persona a cargo (no siempre es el dueño) y en esa llamada cierras. Aquí cambia a quién buscar, qué preguntar, qué funciones vender y qué explicar. Recuerda que hacemos páginas para cualquier negocio, marca o proyecto: estos son solo los nichos con kit propio.</p>
+  </header>
+  <div class="tabs"><div class="seg" id="tabs" role="tablist" aria-label="Nichos"></div></div>
+  <div id="view" class="niche"></div>
+  <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Uso interno</span></footer>
+</div>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const K={
+    eventos:{name:"Salones y jardines",bg:"linear-gradient(135deg,#6B4A35,#3A2A20)",
+      title:"Eventos: tu mejor nicho hoy",
+      why:"Muchos salones y jardines no tienen página web. Sus clientes comparan fotos, paquetes y fechas antes de llamar, y eso hoy se resuelve con mil mensajes.",
+      yes:["Salón o jardín independiente con Instagram o Facebook activo","Buenas fotos de eventos reales","Bodas, XV años, bautizos o eventos de empresa","Tienen un teléfono que contestan (en Google o en su perfil)"],
+      no:["Hoteles y cadenas de banquetes","Lugares que solo rentan sin servicios","Perfiles sin publicaciones en meses"],
+      qa:[["¿Cuántas veces al día les preguntan si tienen una fecha libre?","Muchas → <em>Calendario de fechas ocupadas</em>"],["¿Cómo mandan sus precios?","Por PDF o mensaje → <em>Paquetes con fotos</em>"],["¿Qué datos necesitan para cotizar?","Fecha, invitados, tipo → <em>Cotización por WhatsApp</em>"],["¿Hacen bodas, XV y empresas?","Sí → <em>Una sección por tipo de evento</em>"],["¿Les cuesta explicar cómo llegar?","Sí → <em>Mapa y cómo llegar</em>"],["¿Qué temporada viene fuerte?","Lo que digan define el mensaje"]],
+      feats:[["Calendario de fechas ocupadas","El cliente ve si su fecha está libre antes de escribir.","ready"],["Cotización por WhatsApp","Llega con fecha, invitados, tipo de evento y presupuesto.","ready"],["Paquetes con fotos","Cada paquete con lo que incluye y desde cuánto.","ready"],["Secciones por evento","Bodas, XV años y empresas, cada una con sus fotos.","ready"],["Una noche en el lugar","Línea del tiempo de cómo se vive un evento ahí.","ready"],["Recorrido en video","Video corto del lugar en la portada.","ready"]],
+      obj:[["\"Nos llegan clientes por recomendación.\"","Que eso es bueno y la página no lo reemplaza, lo cierra: quien llega recomendado busca fotos, paquetes y fechas antes de llamar."],["\"Nuestros precios cambian según el evento.\"","Que por eso se muestran como \"desde\", y la cotización exacta le llega por WhatsApp con todos los datos."],["\"Ya tenemos Facebook con fotos.\"","Que en Facebook las fotos se pierden entre publicaciones; en la página quedan ordenadas por tipo de evento, con el calendario a un lado."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]},
+    cafes:{name:"Cafés y pastelerías",bg:"linear-gradient(135deg,#8A5F3C,#4A3222)",
+      title:"Cafés y pastelerías: menú al día",
+      why:"Muchos viven de Instagram. La página ordena su menú y su horario, y quien los busca en Google llega directo a su puerta.",
+      yes:["Café de especialidad o pastelería con local propio","Hacen pasteles por encargo","Cambian seguido su menú o sus sabores","Fotos bonitas en Instagram"],
+      no:["Franquicias de café","Puestos sin local","Negocios que solo venden por apps"],
+      qa:[["¿Cambian sabores o temporada?","Sí → <em>Menú que ellos actualizan</em>"],["¿La gente sabe a qué hora abren?","No siempre → <em>Abierto ahora</em>"],["¿Tienen clientes que vuelven seguido?","Sí → <em>Club de clientes con cupón</em> (extra, se cotiza)"],["¿Tienen mesas en el local?","Sí → <em>Menú QR</em>"],["¿Qué fecha viene fuerte?","Diciembre, 14 de febrero, 10 de mayo"]],
+      feats:[["Menú que ellos actualizan","Desde una hoja de Google, en su celular.","ready"],["Abierto ahora","La página dice sola si está abierto.","ready"],["Menú QR para mesas","Mismo menú, siempre al día.","ready"],["Club de clientes","WhatsApp o correo a cambio de un cupón.","quote"]],
+      obj:[["\"Todo lo vendemos en el local.\"","Que justo por eso sirve: quien busca \"café cerca de mí\" en Google llega a su puerta, con horario y cómo llegar."],["\"Está caro para un café.\"","Conéctalo con los clientes nuevos que lo encuentran en Google: con unos cuantos se paga. Y puede pagarse a meses con tarjeta."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]},
+    cabanas:{name:"Cabañas y hoteles boutique",bg:"linear-gradient(135deg,#3F5A4A,#22332A)",
+      title:"Cabañas: reservas directas, sin comisión",
+      why:"La mayoría ya tiene algo de página, así que aquí la venta es otra: reservas directas para no pagar comisión de plataformas, o un rediseño de una página vieja.",
+      yes:["Cabañas o hotel boutique donde se decide en el mismo lugar","Están en Airbnb o Booking y pagan comisión","Página vieja, lenta o que no se ve bien en celular","Destino de fin de semana con temporadas"],
+      no:["Hoteles de cadena","Lugares administrados por una agencia","Una sola habitación en renta"],
+      qa:[["¿Cuántas reservas les llegan por plataformas?","Muchas → <em>Reservas directas por WhatsApp</em>"],["¿Su página actual se ve bien en celular?","No → <em>Rediseño</em>"],["¿Qué puente o temporada viene?","Lo que digan define el mensaje"]],
+      feats:[["Reservas directas por WhatsApp","Fechas, personas y cabaña en un solo mensaje.","ready"],["Disponibilidad","Fechas ocupadas a la vista.","ready"],["Cómo llegar","Mapa y tips para el camino.","ready"]],
+      obj:[["\"Ya estamos en Airbnb y Booking.\"","Que sigan ahí: la página es para que quien ya los conoce, o regresa, reserve directo y no paguen comisión en esa reserva."],["\"Ya tenemos página.\"","Pregúntale si le llegan reservas por ella. Si no, el rediseño se paga con pocas reservas directas."],["\"Nos da miedo manejar reservas sin plataforma.\"","Que el mensaje le llega completo por WhatsApp y confirma como ya lo hace por teléfono, con su anticipo."]],
+      demo:["La Crianza 1939 · artesanosdelacarne.com","Por ahora es la única muestra. Úsala para enseñar la calidad del trabajo; la demo de este nicho viene en camino."]}
+  };
+  const keys=Object.keys(K);let cur=keys[0];try{const h=location.hash.slice(1);if(K[h])cur=h;else{const s=localStorage.getItem("gz-nicho");if(K[s])cur=s}}catch(e){}
+  function draw(){const k=K[cur];
+    $("tabs").innerHTML=keys.map(x=>`<button type="button" role="tab" aria-selected="${x===cur}" aria-pressed="${x===cur}" data-k="${x}">${esc(K[x].name)}</button>`).join("");
+    const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+    $("view").innerHTML=`
+    <section class="hero2" style="background:${k.bg}"><div style="display:flex;flex-direction:column;gap:12px"><h2>${esc(k.title)}</h2><p>${esc(k.why)}</p></div></section>
+    <section><div class="sec-head"><span class="eyebrow">Perfil</span><h2>A quién buscar</h2></div><div class="two"><div class="box yes"><h3>Sí</h3><ul>${li(k.yes)}</ul></div><div class="box no"><h3>No</h3><ul>${li(k.no)}</ul></div></div></section>
+    <section><div class="sec-head"><span class="eyebrow">Escuchar primero</span><h2>Qué preguntar</h2><p>Pregunta, escucha y ofrece solo lo que resuelve lo que te dijeron.</p></div><div class="qa">${k.qa.map(q=>`<div><b>"${esc(q[0])}"</b><span>${q[1]}</span></div>`).join("")}</div></section>
+    <section><div class="sec-head"><span class="eyebrow">Catálogo</span><h2>Funciones que venden</h2><p>Solo promete como hecho lo que está marcado como Lista. Lo que es extra se cotiza con Victor: no des precio.</p></div><div class="feats">${k.feats.map(f=>`<div class="card"><span class="b ${f[2]}">${f[2]==="ready"?"Lista":f[2]==="quote"?"Extra · se cotiza":"En la demo nueva"}</span><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("")}</div></section>
+    <section><div class="sec-head"><span class="eyebrow">Qué explicar</span><h2>Objeciones de este nicho</h2><p>Lo que conviene explicar; dilo con tus palabras.</p></div>${k.obj.map(o=>`<details><summary>${esc(o[0])}</summary><div class="ans"><p class="quote">${esc(o[1])}</p></div></details>`).join("")}</section>
+    <section><div class="sec-head"><span class="eyebrow">Material</span><h2>Qué mostrar</h2></div><div class="box"><h3>${esc(k.demo[0])}</h3><p class="note" style="font-size:15px">${esc(k.demo[1])}</p><a class="btn ghost" style="align-self:flex-start" href="https://artesanosdelacarne.com" target="_blank" rel="noopener">Abrir</a></div>
+      <p class="note" style="margin-top:12px">Precio: el mismo sitio base de $6,300. Las funciones extra se cotizan con Victor.</p></section>`;
+  }
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("gz-nicho",cur);history.replaceState(null,"","#"+cur)}catch(x){}draw();window.scrollTo({top:0})});
+  window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(K[h]&&h!==cur){cur=h;draw()}});
+  draw();
+}
+</script>
+<script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/vendedores"))a.removeAttribute("target")},true)}</script>
+</body></html>
