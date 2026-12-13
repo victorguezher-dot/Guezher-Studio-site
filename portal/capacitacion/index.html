@@ -158,6 +158,15 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
 .result .big{color:var(--bg)}
 .result .out{background:rgba(127,127,127,.18);color:var(--bg)}
 .result .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.result .rf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+@media (max-width:640px){.result .rf{grid-template-columns:1fr}}
+.result .rf label,.result .rl{font-weight:600;width:100%}
+.result input,.result textarea{background:rgba(127,127,127,.18);color:var(--bg);border-color:rgba(127,127,127,.4)}
+.result input::placeholder,.result textarea::placeholder{color:var(--bg);opacity:.55}
+.result textarea{min-height:280px;line-height:1.55;font-size:15px}
+.result .acts{display:flex;flex-wrap:wrap;gap:10px}
+.result .btn.ol{background:transparent;color:var(--bg)}
+.result .hint{font-size:13px;opacity:.75;margin:0}
 </style>
 <div class="wrap">
   <header class="hero">
@@ -221,7 +230,8 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
       $(`o${i}-${q[2]}`).classList.add("right");if(a!=null&&a!==q[2])$(`o${i}-${a}`).classList.add("wrong");if(a===q[2])ok++;const w=$("w"+i);w.hidden=false;w.textContent=(a===q[2]?"Correcto. ":"La correcta está en verde. ")+q[3]});
     const r=$("res");r.hidden=false;const pass=ok>=Q.length-1;
     const msg=`Buen día, Victor. Le informo que concluí la capacitación de vendedores de Guezher Studio: obtuve ${ok} de ${Q.length} aciertos en el examen y completé ${st.p.length} de ${P.length} pasos de la ruta. Quedo pendiente de mi código de vendedor para comenzar.\n\nMis datos para el pago de comisiones:\nCLABE: \nBanco: \nTitular de la cuenta: \n\nMuchas gracias.`;
-    r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span><b>${pass?"Aprobado. Envía este mensaje a Victor por WhatsApp:":"Aún no alcanzas la calificación mínima de 12 aciertos. Repasa el Kit de ventas y los Términos, y vuelve a intentarlo."}</b>${pass?`<p class="out" id="rm">${esc(msg)}</p><button type="button" class="btn" data-copy="rm">Copiar mensaje</button>`:""}`;
+    r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span><b>${pass?"Aprobado. Envía este mensaje a Victor por WhatsApp:":"Aún no alcanzas la calificación mínima de 12 aciertos. Repasa el Kit de ventas y los Términos, y vuelve a intentarlo."}</b>${pass?`<div class="rf"><label>CLABE interbancaria<input id="dpClabe" inputmode="numeric" autocomplete="off" maxlength="22" placeholder="18 dígitos"></label><label>Banco<input id="dpBanco" autocomplete="off" placeholder="Ej. BBVA"></label><label>Titular de la cuenta<input id="dpTitular" autocomplete="off" placeholder="Nombre completo"></label></div><p class="hint" id="dpHint">Tus datos se agregan solos al mensaje. Puedes editar el texto antes de enviarlo. No se guardan en esta página.</p><label class="rl" for="rm">Tu mensaje</label><textarea id="rm" spellcheck="true">${esc(msg)}</textarea><div class="acts"><button type="button" class="btn" id="rcopy">Copiar mensaje</button><a class="btn ol" id="rwa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`:""}`;
+    if(pass){const rm=$("rm"),wa=$("rwa"),hint=$("dpHint"),HT=hint.textContent;const setWa=()=>{wa.href="https://wa.me/528131235526?text="+encodeURIComponent(rm.value)};const line=(lab,v)=>{const re=new RegExp("^"+lab+":.*$","m");rm.value=re.test(rm.value)?rm.value.replace(re,()=>lab+": "+v):rm.value;setWa()};[["dpClabe","CLABE"],["dpBanco","Banco"],["dpTitular","Titular de la cuenta"]].forEach(([id,lab])=>$(id).addEventListener("input",e=>{let v=e.target.value.trim();if(id==="dpClabe"){v=v.replace(/\D/g,"");hint.textContent=v&&v.length!==18?"La CLABE interbancaria tiene 18 dígitos; revisa que esté completa.":HT}line(lab,v)}));rm.addEventListener("input",setWa);setWa();$("rcopy").addEventListener("click",e=>copyTxt(rm.value,e.currentTarget));}
     r.scrollIntoView({block:"nearest"})});
   $("reset").addEventListener("click",()=>{st.a={};save();document.querySelectorAll("#ex input").forEach(x=>x.checked=false);document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));document.querySelectorAll(".why").forEach(w=>w.hidden=true);$("res").hidden=true});
   drawPath();
