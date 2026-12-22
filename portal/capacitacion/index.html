@@ -138,14 +138,6 @@ function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText
 try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var el=document.getElementById(b.dataset.copy);if(el)copyTxt(el.innerText,b)});}</script>
 <style>
-.path{display:flex;flex-direction:column;gap:10px}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 18px}
-.step input{width:24px;height:24px;min-height:0;accent-color:var(--acc)}
-.step p{font-size:14px;color:var(--mut)}
-.step.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
-.step.done h3{text-decoration:line-through;text-decoration-color:var(--mut)}
-.bar{height:10px;border-radius:999px;background:var(--shell);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s var(--ease)}
 .q{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px}
 .q legend{font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
 .q fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -158,7 +150,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
 .result .big{color:var(--bg)}
 .result .out{background:rgba(127,127,127,.18);color:var(--bg)}
 .result .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
-.result .rf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.result .rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 @media (max-width:640px){.result .rf{grid-template-columns:1fr}}
 .result .rf label,.result .rl{font-weight:600;width:100%}
 .result input,.result textarea{background:rgba(127,127,127,.18);color:var(--bg);border-color:rgba(127,127,127,.4)}
@@ -175,19 +167,68 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
       <nav class="vnav" aria-label="Páginas para vendedores"><a href="/portal/" aria-label="Portal (con contraseña)" title="Con contraseña">Portal<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor"/></svg></a><a href="/portal/kit/">Kit de ventas</a><a href="/portal/terminos/">Términos</a><a href="/portal/capacitacion/" aria-current="page">Capacitación</a><a href="/portal/cotizador/" aria-label="Cotizador (con contraseña)" title="Con contraseña">Cotizador<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor"/></svg></a><a class="vwa" href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor</a></nav>
     </div>
     <h1>Tu <em>capacitación</em></h1>
-    <p class="lead">Tres pasos y un examen de 13 preguntas. Con 12 o más correctas recibes tu código de vendedor y empiezas a vender. No es un trabajo formal: colaboras por comisión, sin sueldo fijo, sin horario y sin prestaciones. Aun así, es un trabajo serio: representas a Guezher Studio ante cada negocio que contactas.</p>
+    <p class="lead">Cinco minutos de lectura y 7 preguntas. Con 6 correctas pides tu código de vendedor y comienzas.</p>
+    <p class="note" style="font-size:15px;max-width:58ch">No es un trabajo formal: colaboras por comisión, sin sueldo fijo, sin horario y sin prestaciones. Aun así, es un trabajo serio: representas a Guezher Studio ante cada negocio que contactas.</p>
   </header>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Paso a paso</span><h2>Ruta</h2><div class="bar" style="width:min(360px,100%)"><i id="pb"></i></div><span class="note" id="pn">0 de 3</span></div>
-    <div class="path" id="path"></div>
+  <section id="vendes">
+    <div class="sec-head"><h2>Qué vendes</h2><p>Una página web a la medida para cualquier negocio. Lo que más ayuda a vender: <b style="color:var(--fg)">el cliente no paga nada hasta ver su página terminada.</b></p></div>
+    <dl class="kv" style="margin:0">
+      <div><dt>Precio</dt><dd>$6,300 MXN en un solo pago, sin anticipo.</dd></div>
+      <div><dt>Entrega</dt><dd>Unos 7 días desde que el cliente envía su formulario.</dd></div>
+      <div><dt>Aparte</dt><dd>El dominio, de $250 a $350 al año, a nombre del cliente. El mantenimiento de $850 al mes es opcional.</dd></div>
+      <div><dt>No incluye</dt><dd>Fotos profesionales, manejo de redes ni publicidad pagada.</dd></div>
+    </dl>
+    <p style="margin-top:16px"><a class="btn ghost" href="https://artesanosdelacarne.com" target="_blank" rel="noopener">Ver un ejemplo real: La Crianza</a></p>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Para recibir tu código</span><h2>Examen</h2><p>Contesta sin ver el kit. Al revisar te decimos por qué es la respuesta correcta.</p></div>
+  <section id="ganas">
+    <div class="sec-head"><h2>Cuánto ganas</h2></div>
+    <div class="two">
+      <div class="card"><span class="big">$1,400</span><p>por cada página que vendas.</p></div>
+      <div class="card"><span class="big">$2,000</span><p>de bono por cada 5 ventas completadas.</p></div>
+    </div>
+    <div class="box" style="margin-top:14px"><ul>
+      <li>También ganas 15% de cada función extra que compre el cliente, y $425 cuando paga su primer mes de mantenimiento.</li>
+      <li>Tu comisión se deposita a más tardar 3 días hábiles después de que el cliente paga. Si el cliente no paga, no hay comisión.</li>
+      <li><b>Tus datos bancarios se piden hasta tu primera venta, no antes.</b> Nunca pagas por vender con nosotros.</li>
+    </ul></div>
+  </section>
+
+  <section id="pasos">
+    <div class="sec-head"><h2>Cómo vendes</h2><p>Todo por llamada. Una para agendar y otra para cerrar.</p></div>
+    <ol class="flow">
+      <li><h3>Encuentra el negocio en Google Maps</h3><p>Busca negocios independientes, con buenas reseñas (4.3 o más) y sin botón de “Sitio web” en su perfil.</p></li>
+      <li><h3>Llama para agendar</h3><p>De 10 a 12 o de 4 a 6 pm. Aquí no vendes: solo agendas una segunda llamada de 15 minutos. Apóyate en el caso de La Crianza y confirma por WhatsApp.</p></li>
+      <li><h3>Avísale a Victor</h3><p>En cuanto acepten la llamada, envíale el nombre del negocio y una captura de la confirmación. Desde ese aviso, el negocio es tuyo por 15 días.</p></li>
+      <li><h3>Cierra en la segunda llamada</h3><p>Pregunta qué es lo que más se les complica, muéstrales el ejemplo y explica cómo les ayuda. Si dicen que sí, les mandas tu link del formulario y Guezher se encarga del resto.</p></li>
+    </ol>
+    <p class="note" style="margin-top:20px;font-size:15px;max-width:62ch">Es normal que la mayoría no conteste o diga que no. Sigue con el siguiente negocio.</p>
+  </section>
+
+  <section id="reglas">
+    <div class="sec-head"><h2>Reglas importantes</h2></div>
+    <div class="box"><ol>
+      <li><b>Nunca recibas dinero del cliente.</b> Los pagos van solo a Guezher Studio.</li>
+      <li><b>No prometas lo que no está en el Kit.</b> Si piden algo más, compártelo con Victor y él lo cotiza.</li>
+      <li><b>No llenes el formulario por el cliente</b> ni le pidas sus datos. Lo envía él con tu link.</li>
+      <li><b>Respeta un “no”.</b> Si no contestan, haz un solo intento más, otro día y a otra hora.</li>
+      <li><b>Descuento de hasta 10%,</b> solo en tus primeras 2 ventas y solo para cerrar.</li>
+      <li><b>No vendas páginas web para alguien más</b> mientras colabores con Guezher. Puedes tener cualquier otro trabajo.</li>
+    </ol></div>
+  </section>
+
+  <section id="examen">
+    <div class="sec-head"><h2>Tus 7 preguntas</h2><p>Todas salen de lo que acabas de leer. Si fallas alguna, te decimos la correcta y puedes volver a intentarlo.</p></div>
     <form id="ex" style="display:flex;flex-direction:column;gap:12px"></form>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn" id="check">Revisar respuestas</button><button type="button" class="btn ghost" id="reset">Empezar de nuevo</button></div>
+    <p class="note" id="falta" role="status" style="margin-top:10px"></p>
     <div class="result" id="res" hidden style="margin-top:18px"></div>
+  </section>
+
+  <section id="despues">
+    <div class="sec-head"><h2>Después de aprobar</h2><p>Victor te envía tu código y la contraseña del Portal, donde se genera tu link personalizado. Antes de tu primera llamada, lee y acepta los Términos. El Kit es para consultarlo cuando lo necesites.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="/portal/terminos/">Términos para vendedores</a><a class="btn ghost" href="/portal/kit/">Kit de ventas</a></div>
   </section>
 
   <footer><span class="brand"><svg viewBox="20 24 67 60" aria-hidden="true"><path d="M50 84C30 80 18 62 22 34C42 40 52 60 50 84Z" fill="currentColor"/><path d="M50 84C52 56 62 34 82 24C88 54 74 78 50 84Z" fill="#C08A3E"/></svg><b>Guezher</b><span>Studio</span></span><span>Dudas: <a href="https://wa.me/528131235526" target="_blank" rel="noopener">WhatsApp a Victor · +52 81 3123 5526</a></span></footer>
@@ -196,45 +237,39 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
 {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const P=[
-    ["Lee el Kit de ventas","Proceso, cliente ideal, funciones, objeciones y precios.","/portal/kit/"],
-    ["Lee los Términos para vendedores","Tu comisión, qué puedes prometer y qué no.","/portal/terminos/"],
-    ["Practica la llamada para agendar","Elige 3 negocios reales y prepara cómo los abordarías con tus palabras, con los consejos del Kit. Practícalo en voz alta antes de tu primera llamada.","/portal/kit/#proceso"]
-  ];
   const Q=[
     ["¿Cuánto cuesta la página completa?",["$6,300 MXN en un solo pago","$6,300 más $850 obligatorios al mes","$4,500 de anticipo y el resto al entregar"],0,"Pago único por transferencia. Con Mercado Pago se suma su comisión. El mantenimiento de $850 es opcional."],
     ["¿Cuándo paga el cliente?",["Al confirmar, como anticipo","Cuando ve su página terminada y le gusta","La mitad al inicio y la mitad al final"],1,"Sin anticipo: es nuestra mejor respuesta a la desconfianza."],
     ["El cliente te ofrece pagarte a ti en efectivo. ¿Qué haces?",["Lo recibo y se lo deposito a Victor","Acepto solo si me da recibo","Nunca: los pagos van solo a la cuenta oficial de Guezher"],2,"Sin excepciones. Recibir dinero a tu nombre termina el acuerdo."],
     ["¿Cuándo recibes tu comisión?",["Cuando el cliente dice que sí","Cuando el cliente paga","Al final del mes, aunque no pague"],1,"Si el cliente no paga, no hay comisión. Te llega por transferencia en máximo 3 días hábiles."],
-    ["El cliente pide una función que no está en el kit. ¿Qué haces?",["Le digo que sí se puede y que va incluida","Le digo que se cotiza y le comparto a Victor lo que pidió","Le prometo que estará en 7 días"],1,"Solo se promete lo que está en el kit. Lo demás va en la lista de funciones del cliente, y Victor la confirma o la cotiza."],
-    ["¿Cuál de estas cosas NO incluye la página?",["Hospedaje","Manejo de sus redes sociales","Menú que el cliente actualiza"],1,"Tampoco fotos profesionales ni publicidad pagada. El logo es un extra que se cotiza."],
-    ["¿Quién paga el dominio y a nombre de quién queda?",["Guezher, a nombre de Guezher","El cliente, a su nombre","El vendedor, y luego se lo cobra"],1,"Así el cliente siempre tiene el control."],
     ["¿Cómo aseguras que la comisión de un negocio sea tuya?",["Le aviso a Victor por WhatsApp, con captura de la confirmación, en cuanto el negocio acepta la llamada agendada","Cerrando la venta lo más rápido posible","Llamándole antes que nadie"],0,"Cuenta el primer aviso a Victor, y vale 15 días desde ese mensaje."],
-    ["El cliente dice \"déjeme pensarlo\".",["Le bajo el precio para cerrar hoy","Le pregunto qué parte le gustaría pensar","Le escribo todos los días hasta que conteste"],1,"Así sabes qué resolver. El descuento es para cerrar después de resolver sus dudas, no para evitarlas."],
     ["¿Cómo se vende una página de Guezher?",["Por mensajes de Instagram desde mi cuenta","Llamo al negocio, agendo una segunda llamada con quien conteste o la persona a cargo, y en esa llamada cierro","Mando el precio por WhatsApp y espero"],1,"Los mensajes de Instagram casi no convierten. Si nadie contesta al llamar, haces un solo intento más otro día y a otra hora."],
-    ["El cliente pide pedidos por WhatsApp con carrito y un logo. ¿Cuánto le dices que cuestan?",["Le doy un precio que me parezca razonable","Que se cotizan: le comparto a Victor lo que pidió y él envía el precio","Que van incluidos para cerrar la venta"],1,"Los extras no tienen precio a la vista. Ganas 15% de cada extra que se venda."],
-    ["¿Cuándo puedes ofrecer descuento sin pedirle permiso a Victor?",["Nunca","Hasta 10% sobre el sitio base, solo en mis primeras 2 ventas","Cuando el cliente diga que está caro"],1,"Solo para cerrar en la llamada y nunca en la primera llamada. Tu comisión sigue siendo $1,400."],
-    ["El cliente te pide que tú le llenes el formulario con sus datos. ¿Qué haces?",["Le pido sus datos por WhatsApp y lo lleno yo","Le mando mi link personalizado para que lo envíe él a Guezher, o le pido a Victor que se lo mande","Le pido capturas de su menú y se las envío a Victor después"],1,"El formulario solo se envía a Guezher Studio y tu link lleva tu código, así la comisión queda a tu nombre sin que tú juntes datos del cliente. Después infórmale a Victor qué negocio lo envió."]
+    ["El cliente pide una función que no está en el kit. ¿Qué haces?",["Le digo que sí se puede y que va incluida","Le digo que se cotiza y le comparto a Victor lo que pidió","Le prometo que estará en 7 días"],1,"Solo se promete lo que está en el kit. Lo demás va en la lista de funciones del cliente, y Victor la confirma o la cotiza."]
   ];
-  let st={p:[],a:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem("gz-cap")||"{}"))}catch(e){}
-  st.p=(Array.isArray(st.p)?st.p:[]).filter(i=>i<P.length);
-  const save=()=>{try{localStorage.setItem("gz-cap",JSON.stringify(st))}catch(e){}};
-  function drawPath(){
-    $("path").innerHTML=P.map((p,i)=>`<div class="step${st.p.includes(i)?" done":""}"><input type="checkbox" aria-label="Paso ${i+1} hecho" data-p="${i}"${st.p.includes(i)?" checked":""}><div><h3>${i+1}. ${esc(p[0])}</h3><p>${esc(p[1])}</p></div>${p[2]?`<a class="btn ghost" href="${p[2]}" target="_blank" rel="noopener">Abrir</a>`:''}</div>`).join("");
-    $("pb").style.width=(st.p.length/P.length*100)+"%";$("pn").textContent=`${st.p.length} de ${P.length}`;
-  }
-  $("ex").innerHTML=Q.map((q,i)=>`<div class="q"><fieldset><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="opt" id="o${i}-${j}"><input type="radio" name="q${i}" value="${j}"${st.a[i]==j?" checked":""}>${esc(o)}</label>`).join("")}</fieldset><p class="why" id="w${i}" hidden></p></div>`).join("");
-  document.addEventListener("change",e=>{const c=e.target.closest("[data-p]");if(c){const i=+c.dataset.p;st.p=c.checked?[...new Set([...st.p,i])]:st.p.filter(x=>x!==i);save();drawPath();return}
-    if(e.target.name&&e.target.name[0]==="q"){st.a[e.target.name.slice(1)]=+e.target.value;save()}});
-  $("check").addEventListener("click",()=>{let ok=0;Q.forEach((q,i)=>{q[1].forEach((_,j)=>$(`o${i}-${j}`).classList.remove("right","wrong"));const a=st.a[i];
-      $(`o${i}-${q[2]}`).classList.add("right");if(a!=null&&a!==q[2])$(`o${i}-${a}`).classList.add("wrong");if(a===q[2])ok++;const w=$("w"+i);w.hidden=false;w.textContent=(a===q[2]?"Correcto. ":"La correcta está en verde. ")+q[3]});
-    const r=$("res");r.hidden=false;const pass=ok>=Q.length-1;
-    const msg=`Buen día, Victor. Le informo que concluí la capacitación de vendedores de Guezher Studio: obtuve ${ok} de ${Q.length} aciertos en el examen y completé ${st.p.length} de ${P.length} pasos de la ruta. Quedo pendiente de mi código de vendedor para comenzar.\n\nMis datos para el pago de comisiones:\nCLABE: \nBanco: \nTitular de la cuenta: \n\nMuchas gracias.`;
-    r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span><b>${pass?"Aprobado. Envía este mensaje a Victor por WhatsApp:":"Aún no alcanzas la calificación mínima de 12 aciertos. Repasa el Kit de ventas y los Términos, y vuelve a intentarlo."}</b>${pass?`<div class="rf"><label>CLABE interbancaria<input id="dpClabe" inputmode="numeric" autocomplete="off" maxlength="22" placeholder="18 dígitos"></label><label>Banco<input id="dpBanco" autocomplete="off" placeholder="Ej. BBVA"></label><label>Titular de la cuenta<input id="dpTitular" autocomplete="off" placeholder="Nombre completo"></label></div><p class="hint" id="dpHint">Tus datos se agregan solos al mensaje. Puedes editar el texto antes de enviarlo. No se guardan en esta página.</p><label class="rl" for="rm">Tu mensaje</label><textarea id="rm" spellcheck="true">${esc(msg)}</textarea><div class="acts"><button type="button" class="btn" id="rcopy">Copiar mensaje</button><a class="btn ol" id="rwa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`:""}`;
-    if(pass){const rm=$("rm"),wa=$("rwa"),hint=$("dpHint"),HT=hint.textContent;const setWa=()=>{wa.href="https://wa.me/528131235526?text="+encodeURIComponent(rm.value)};const line=(lab,v)=>{const re=new RegExp("^"+lab+":.*$","m");rm.value=re.test(rm.value)?rm.value.replace(re,()=>lab+": "+v):rm.value;setWa()};[["dpClabe","CLABE"],["dpBanco","Banco"],["dpTitular","Titular de la cuenta"]].forEach(([id,lab])=>$(id).addEventListener("input",e=>{let v=e.target.value.trim();if(id==="dpClabe"){v=v.replace(/\D/g,"");hint.textContent=v&&v.length!==18?"La CLABE interbancaria tiene 18 dígitos; revisa que esté completa.":HT}line(lab,v)}));rm.addEventListener("input",setWa);setWa();$("rcopy").addEventListener("click",e=>copyTxt(rm.value,e.currentTarget));}
+  const MIN=6;
+  let st={a:{},n:"",c:""};try{st=Object.assign(st,JSON.parse(localStorage.getItem("gz-cap2")||"{}"))}catch(e){}
+  const save=()=>{try{localStorage.setItem("gz-cap2",JSON.stringify(st))}catch(e){}};
+  $("ex").addEventListener("submit",e=>e.preventDefault());
+  $("ex").innerHTML=Q.map((q,i)=>`<div class="q"><fieldset><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="opt" id="o${i}-${j}"><input type="radio" name="q${i}" value="${j}"${st.a[i]===j?" checked":""}>${esc(o)}</label>`).join("")}</fieldset><p class="why" id="w${i}" hidden></p></div>`).join("");
+  document.addEventListener("change",e=>{if(e.target.name&&/^q\d+$/.test(e.target.name)){st.a[e.target.name.slice(1)]=+e.target.value;$("falta").textContent="";save()}});
+  $("check").addEventListener("click",()=>{
+    const miss=Q.map((_,i)=>i).filter(i=>st.a[i]==null);
+    if(miss.length){$("falta").textContent=miss.length===1?`Te falta contestar la pregunta ${miss[0]+1}.`:`Te falta contestar las preguntas ${miss.map(i=>i+1).join(", ")}.`;return}
+    let ok=0;Q.forEach((q,i)=>{q[1].forEach((_,j)=>$(`o${i}-${j}`).classList.remove("right","wrong"));const a=st.a[i];
+      $(`o${i}-${q[2]}`).classList.add("right");if(a!==q[2])$(`o${i}-${a}`).classList.add("wrong");else ok++;
+      const w=$("w"+i);w.hidden=false;w.textContent=(a===q[2]?"Correcto. ":"La correcta está en verde. ")+q[3]});
+    const r=$("res"),pass=ok>=MIN;r.hidden=false;
+    r.innerHTML=`<span style="opacity:.75;font-size:14px">Tu resultado</span><span class="big">${ok}/${Q.length}</span>`+(pass
+      ?`<b>Aprobado. Escribe tu nombre y desde dónde venderías, y envíale el mensaje a Victor.</b><div class="rf"><label>Tu nombre<input id="dN" autocomplete="name" placeholder="Ej. Ana López"></label><label>Ciudad y país<input id="dC" autocomplete="off" placeholder="Ej. Puebla, México"></label></div><div class="out" id="rm"></div><div class="acts"><a class="btn" id="rwa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" class="btn ol" id="rcopy">Copiar mensaje</button></div><p class="hint">No necesitas enviar datos bancarios.</p>`
+      :`<b>Necesitas ${MIN} correctas. Revisa las respuestas en verde y toca “Empezar de nuevo”.</b>`);
+    if(pass){const n=$("dN"),c=$("dC");n.value=st.n;c.value=st.c;
+      const upd=()=>{st.n=n.value;st.c=c.value;save();const N=n.value.trim(),C=c.value.trim();
+        const t=`Hola, Victor.${N?` Soy ${N}${C?`, de ${C}`:""}.`:C?` Te escribo desde ${C}.`:""} Aprobé la capacitación de vendedores con ${ok} de ${Q.length} y quiero mi código para comenzar.`;
+        $("rm").textContent=t;$("rwa").href="https://wa.me/528131235526?text="+encodeURIComponent(t)};
+      n.addEventListener("input",upd);c.addEventListener("input",upd);upd();
+      $("rcopy").addEventListener("click",e=>copyTxt($("rm").textContent,e.currentTarget))}
     r.scrollIntoView({block:"nearest"})});
-  $("reset").addEventListener("click",()=>{st.a={};save();document.querySelectorAll("#ex input").forEach(x=>x.checked=false);document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));document.querySelectorAll(".why").forEach(w=>w.hidden=true);$("res").hidden=true});
-  drawPath();
+  $("reset").addEventListener("click",()=>{st.a={};save();document.querySelectorAll("#ex input").forEach(x=>x.checked=false);document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));document.querySelectorAll(".why").forEach(w=>w.hidden=true);$("res").hidden=true;$("falta").textContent="";$("examen").scrollIntoView()});
 }
 </script>
 <script>{const n=document.querySelector(".vnav"),c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target]");if(a&&a.host===location.host&&a.pathname.startsWith("/portal"))a.removeAttribute("target")},true)}</script>
