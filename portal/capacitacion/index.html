@@ -107,6 +107,7 @@ main:focus{outline:0}
 .say li+li{border-top:1px solid var(--line)}
 .say small{display:block;font-size:14px;font-weight:700;color:var(--gink);letter-spacing:-.01em;margin-bottom:4px}
 .tip{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--gsoft);font-size:15.5px;font-weight:550;line-height:1.32}
+.pq{margin:0 0 14px;align-items:center;padding:6px 16px}.pq span{flex:1}.pq .lnk{color:var(--gink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .tip .i{width:20px;height:20px;color:var(--gink);margin-top:1px}
 
 /* lista */
@@ -320,7 +321,7 @@ const Q=[
 const P=[
 ()=>`<p class="ey">Qué vendes</p><h2>Una página web completa</h2><div class="fig"><div class="ph"><img src="/img/lc-m.webp" alt="La página de La Crianza, un restaurante de Puebla, en un celular"></div><p class="pr"><b>$6,300</b>un solo pago</p></div><ul class="pts"><li>${ic("si")}Sin anticipo: paga cuando la ve y le gusta</li><li>${ic("cal")}Lista en unos 7 días</li><li>${ic("box")}Diseño, celular, WhatsApp y su primer mes de mantenimiento</li></ul>`,
 ()=>`<p class="ey">Cuánto ganas</p><h2>Cada venta te deja</h2><ul class="big3">${LEAF}<li><b class="mny">$2,000</b>por cada página que vendas</li><li><b>+ $2,000</b>de bono cada 5 ventas</li><li><b>+ 15%</b>de los extras, y $425 cuando paga su primer mes de mantenimiento</li></ul><p class="sm">Puedes dar 10% de descuento en tus primeras 2 ventas. Sale de tu comisión: en esas ganas $1,400. Tú nunca pagas por vender.</p>`,
-()=>`<p class="ey">Cómo vendes</p><h2>Cuatro pasos</h2><ul class="pts" style="margin-top:14px"><li><span class="nu">1</span>Llama y pide una cita de 15 minutos. Te damos la lista de negocios y qué decir.</li><li><span class="nu">2</span>Avísale a Victor. El negocio es tuyo 15 días.</li><li><span class="nu">3</span>En la cita, escucha primero y enseña el ejemplo.</li><li><span class="nu">4</span>Si dice que sí, mándale tu link. Guezher hace la página y cobra.</li></ul><p class="sm">Es normal que la mayoría no conteste o diga que no. Sigue con el siguiente.</p>`,
+()=>`<p class="ey">Cómo vendes</p><h2>Cuatro pasos</h2><ul class="pts" style="margin-top:14px"><li><span class="nu">1</span>Llama y pide una cita de 15 minutos. Te damos la lista de negocios y qué decir.</li><li><span class="nu">2</span>Avísale a Victor. El negocio es tuyo 15 días.</li><li><span class="nu">3</span>En la cita, escucha primero y enseña el ejemplo. Es una llamada normal: le mandas el link de La Crianza y la ve en su celular.</li><li><span class="nu">4</span>Si dice que sí, mándale tu link. Guezher hace la página y cobra.</li></ul><p class="sm">Es normal que la mayoría no conteste o diga que no. Sigue con el siguiente.</p>`,
 ()=>`<p class="ey">Las reglas</p><h2>Cinco cosas que nos cuidan a todos</h2><ul class="pts" style="margin-top:14px"><li>${ic("din")}Nunca recibas dinero del cliente</li><li>${ic("pen")}No llenes el formulario por él</li><li>${ic("si")}Promete solo lo que está en el Portal</li><li>${ic("man")}Si dicen que no, se respeta</li><li>${ic("one")}No vendas páginas para alguien más. Puedes tener otro trabajo.</li></ul>`];
 /* idea, pregunta… : i=idea, q=pregunta, g=bloque de la barra */
 const F=[{i:0,g:0},{q:0,g:0},{q:1,g:0},{i:1,g:1},{q:3,g:1},{i:2,g:2},{q:5,g:2},{q:4,g:2},{i:3,g:3},{q:2,g:3},{q:6,g:3}];
